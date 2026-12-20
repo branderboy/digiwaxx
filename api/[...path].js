@@ -308,6 +308,17 @@ async function getSettings(keys) {
   return map;
 }
 
+// A key typed in the admin wins. Otherwise use RESEND_API_KEY and EMAIL_FROM from
+// the Vercel project, as a pair: that sender is the one its key is allowed to use.
+async function getMailConfig() {
+  const conf = await getSettings(['resend_api_key', 'email_from']);
+  if (conf.resend_api_key) return conf;
+  return {
+    resend_api_key: (process.env.RESEND_API_KEY || '').trim(),
+    email_from: (process.env.EMAIL_FROM || '').trim() || conf.email_from
+  };
+}
+
 function sendResendEmail(apiKey, from, to, subject, html, replyTo) {
   return new Promise((resolve, reject) => {
     const data = JSON.stringify({ from, to: [to], subject, html: html.replace(/\n/g, '<br>'), ...(replyTo ? { reply_to: replyTo } : {}) });
@@ -348,7 +359,7 @@ function escHtml(s) {
 // are dropped. The record is always saved first, so this never throws.
 async function notifyTeam({ subject, heading, rows, note, replyTo }) {
   try {
-    const conf = await getSettings(['resend_api_key', 'email_from']);
+    const conf = await getMailConfig();
     if (!conf.resend_api_key) {
       console.error('Team notification not sent, Resend API key is not set: ' + heading);
       return;
@@ -539,7 +550,7 @@ module.exports = async (req, res) => {
       // CL and Kay get every inquiry; artist support also goes to Will.
       // Lead is saved already, so failures are non-fatal.
       try {
-        const conf = await getSettings(['resend_api_key', 'email_from']);
+        const conf = await getMailConfig();
         if (conf.resend_api_key) {
           const intent = String(body.intent || '');
           const recipients = /artist support/i.test(intent) ? [...TEAM_EMAILS, 'will@digiwaxx.com'] : TEAM_EMAILS;
@@ -625,7 +636,7 @@ module.exports = async (req, res) => {
 
       // Notify the team; submission already saved, so email failures are non-fatal
       try {
-        const conf = await getSettings(['resend_api_key', 'email_from']);
+        const conf = await getMailConfig();
         if (conf.resend_api_key) {
           const escHtml = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
           const row = (k, v) => v ? `<tr><td style="padding:6px 12px 6px 0;color:#888;white-space:nowrap;vertical-align:top;">${k}</td><td style="padding:6px 0;color:#111;">${v}</td></tr>` : '';
