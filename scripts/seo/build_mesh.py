@@ -7,9 +7,9 @@ as a page nothing values.
 
 Two strategies:
 
-  * /promotion/ pages get a *semantic* mesh. A genre-and-city page links to the
-    other genres working in that same city, to the same genre in other cities,
-    and up to both parent hubs. Those are the links a reader actually wants,
+  * /promotion/ pages get a *semantic* mesh. A city page links to the genre
+    hubs it covers and to other markets. A genre page links to that genre's
+    section on each city page. Those are the links a reader actually wants,
     which is also what makes them worth following.
   * Every other section gets a rotating sibling window: page i links to the six
     pages after it, wrapping around. Rotating rather than picking "top" pages
@@ -23,17 +23,21 @@ Usage: build_mesh.py [--apply]
 import os, re, sys, glob, html
 import lib
 from lib import ROOT
+from city_content import PAGES as CITY_PAGES
 
 START, END = "<!-- seo:mesh -->", "<!-- /seo:mesh -->"
 WINDOW = 6
 GENRE_HUB_SLUG = {v: k for k, v in lib.GENRE_HUBS.items()}
 
-# Markets that have genre pages but no standalone city page of their own. Without
-# these, Brooklyn/Bay Area/DMV pages have no parent to link up to and end up as
-# near-orphans; each maps to the city page that actually covers its metro.
-CITY_PARENT = {"brooklyn": "new-york", "bay-area": "oakland", "dmv": "washington-dc"}
-# Genres with no hub page of their own, mapped to the closest hub that exists.
+# Genres with no hub page of their own, mapped to the closest hub that exists,
+# and hubs that share another genre's city sections.
 GENRE_PARENT = {"drill": "hip-hop"}
+GENRE_ALSO = {"hip-hop": ["drill"], "dancehall": ["reggae"]}
+
+
+def city_genres(city):
+    """Genre sections on a city page, in page order."""
+    return [a for a, _, _ in CITY_PAGES[city]["sections"] if a in lib.GENRE_NAMES]
 
 
 def card(href, cat, title):
@@ -57,50 +61,19 @@ def rotate(items, i, n):
 def promotion_mesh(slug, cat):
     pages = cat["promotion"]
     k = lib.classify(slug)
-    by_city, by_genre = {}, {}
-    for s in pages:
-        c = lib.classify(s)
-        if c["kind"] == "genre-city":
-            by_city.setdefault(c["city"], []).append((s, c["genre"]))
-            by_genre.setdefault(c["genre"], []).append((s, c["city"]))
     out = []
 
     def h1(s):
         return pages[s]["h1"]
 
-    if k["kind"] == "genre-city":
-        city, genre = k["city"], k["genre"]
-        gname = html.unescape(lib.GENRE_NAMES[genre])
-        cname = lib.CITY_NAMES.get(city, city)
-
-        parents = []
-        city_page = f"music-promotion-{city}"
-        if city_page not in pages and city in CITY_PARENT:
-            city_page = f"music-promotion-{CITY_PARENT[city]}"
-        if city_page in pages:
-            parents.append(card(f"/promotion/{city_page}", "City", h1(city_page)))
-        hub = GENRE_HUB_SLUG.get(genre) or GENRE_HUB_SLUG.get(GENRE_PARENT.get(genre))
-        if hub in pages:
-            parents.append(card(f"/promotion/{hub}", "Genre", h1(hub)))
-        siblings = [s for s, g in sorted(by_city.get(city, [])) if g != genre]
-        # cname already carries its article where one is needed ("the DMV").
-        out.append(group(f"More in {cname}",
-                         parents + [card(f"/promotion/{s}", "Genre &times; City", h1(s)) for s in siblings]))
-
-        family = sorted(s for s, _ in by_genre.get(genre, []))
-        others = rotate(family, family.index(slug), 8)
-        out.append(group(f"{gname} in Other Cities",
-                         [card(f"/promotion/{s}", "Genre &times; City", h1(s)) for s in others]))
-
-    elif k["kind"] == "city":
-        city = k["city"]
-        cname = lib.CITY_NAMES.get(city, city)
-        # Include the metros that sit under this city but have no page of their
-        # own (Brooklyn under New York), so the reverse edge exists too.
-        covered = [city] + [c for c, parent in CITY_PARENT.items() if parent == city]
-        local = [card(f"/promotion/{s}", "Genre &times; City", h1(s))
-                 for c in covered for s, _ in sorted(by_city.get(c, []))]
-        out.append(group(f"By Genre in {cname}", local))
+    if k["kind"] == "city":
+        hubs = []
+        for g in city_genres(k["city"]):
+            hub = GENRE_HUB_SLUG.get(g) or GENRE_HUB_SLUG.get(GENRE_PARENT.get(g))
+            if hub in pages and hub not in hubs:
+                hubs.append(hub)
+        out.append(group("Genre Guides for This Market",
+                         [card(f"/promotion/{s}", "Genre", h1(s)) for s in hubs]))
         cities = sorted(s for s in pages if lib.classify(s)["kind"] == "city")
         i = cities.index(slug)
         out.append(group("Other Markets",
@@ -108,10 +81,13 @@ def promotion_mesh(slug, cat):
 
     elif k["kind"] == "genre":
         genre = k["genre"]
-        gname = html.unescape(lib.GENRE_NAMES[genre])
-        out.append(group(f"{gname} by City",
-                         [card(f"/promotion/{s}", "Genre &times; City", h1(s))
-                          for s, _ in sorted(by_genre.get(genre, []))]))
+        wanted = [genre] + GENRE_ALSO.get(genre, [])
+        cards = []
+        for city, page in CITY_PAGES.items():
+            for a, heading, _ in page["sections"]:
+                if a in wanted:
+                    cards.append(card(f"/promotion/music-promotion-{city}#{a}", "City", heading))
+        out.append(group(f"{html.unescape(lib.GENRE_NAMES[genre])} by City", cards))
         hubs = sorted(s for s in pages if lib.classify(s)["kind"] == "genre")
         i = hubs.index(slug)
         out.append(group("Other Genres",

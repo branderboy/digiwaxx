@@ -6,7 +6,7 @@ Holds the site constants, the taxonomy that maps /promotion/ slugs onto
 existing content pages so generated pages are indistinguishable from
 hand-written ones.
 """
-import os, re, json, glob
+import os, re, json, glob, html, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SITE = "https://promote.digiwaxx.com"
@@ -74,6 +74,13 @@ CITY_NAMES = {
     "miami": "Miami", "nashville": "Nashville", "new-orleans": "New Orleans",
     "new-york": "New York", "oakland": "Oakland",
     "philadelphia": "Philadelphia", "washington-dc": "Washington, D.C.",
+    "northeast": "the Northeast", "south": "the South", "midwest": "the Midwest",
+}
+# Regional pages cover several cities; structured data names each of them.
+REGION_CITIES = {
+    "northeast": ["philadelphia", "baltimore"],
+    "south": ["dallas", "memphis", "new-orleans", "charlotte", "nashville"],
+    "midwest": ["detroit"],
 }
 # schema.org addressRegion for each market, used by the Service/areaServed graph.
 CITY_REGION = {
@@ -87,6 +94,51 @@ CITY_REGION = {
 _GENRE_PREFIXES = sorted(
     ["hip-hop", "afrobeats", "rnb", "latin", "reggae", "gospel", "drill", "dancehall"],
     key=len, reverse=True)
+
+
+# Retired /promotion/ pages -> (city key of the page that replaced them, section id).
+# 45 near-identical pages became 11 on 2026-12-19 because Google had crawled
+# them and indexed almost none. build_city_pages.py turns this into permanent
+# redirects and repoints links. Never reuse one of these slugs for a new page.
+MERGED = {
+    "afrobeats-promotion-atlanta": ("atlanta", "afrobeats"),
+    "afrobeats-promotion-dmv": ("washington-dc", "afrobeats"),
+    "afrobeats-promotion-houston": ("houston", "afrobeats"),
+    "afrobeats-promotion-new-york": ("new-york", "afrobeats"),
+    "drill-promotion-brooklyn": ("new-york", "drill"),
+    "drill-promotion-chicago": ("chicago", "drill"),
+    "gospel-promotion-atlanta": ("atlanta", "gospel"),
+    "gospel-promotion-chicago": ("chicago", "gospel"),
+    "hip-hop-promotion-atlanta": ("atlanta", "hip-hop"),
+    "hip-hop-promotion-bay-area": ("oakland", "hip-hop"),
+    "hip-hop-promotion-chicago": ("chicago", "hip-hop"),
+    "hip-hop-promotion-dallas": ("south", "dallas"),
+    "hip-hop-promotion-detroit": ("midwest", "hip-hop"),
+    "hip-hop-promotion-dmv": ("washington-dc", "hip-hop"),
+    "hip-hop-promotion-houston": ("houston", "hip-hop"),
+    "hip-hop-promotion-los-angeles": ("los-angeles", "hip-hop"),
+    "hip-hop-promotion-memphis": ("south", "memphis"),
+    "hip-hop-promotion-miami": ("miami", "hip-hop"),
+    "hip-hop-promotion-new-orleans": ("south", "new-orleans"),
+    "hip-hop-promotion-new-york": ("new-york", "hip-hop"),
+    "hip-hop-promotion-philadelphia": ("northeast", "philadelphia"),
+    "latin-promotion-houston": ("houston", "latin"),
+    "latin-promotion-miami": ("miami", "latin"),
+    "music-promotion-baltimore": ("northeast", "baltimore"),
+    "music-promotion-charlotte": ("south", "charlotte"),
+    "music-promotion-dallas": ("south", "dallas"),
+    "music-promotion-detroit": ("midwest", None),
+    "music-promotion-memphis": ("south", "memphis"),
+    "music-promotion-nashville": ("south", "nashville"),
+    "music-promotion-new-orleans": ("south", "new-orleans"),
+    "music-promotion-philadelphia": ("northeast", "philadelphia"),
+    "reggae-promotion-miami": ("miami", "reggae"),
+    "reggae-promotion-new-york": ("new-york", "reggae"),
+    "rnb-promotion-atlanta": ("atlanta", "rnb"),
+    "rnb-promotion-chicago": ("chicago", "rnb"),
+    "rnb-promotion-dmv": ("washington-dc", "rnb"),
+    "rnb-promotion-houston": ("houston", "rnb"),
+}
 
 
 def classify(slug):
@@ -112,6 +164,38 @@ def city_label(key):
     return CITY_NAMES.get(key, key.replace("-", " ").title()).replace("the ", "")
 
 
+# ----------------------------------------------------------- paths and dates
+
+def rel(path):
+    """Repo-relative path with forward slashes, on Windows as well."""
+    return os.path.relpath(path, ROOT).replace(os.sep, "/")
+
+
+def prose(s):
+    """Title, description and article text: what a reader would call the page.
+
+    Menus, footers, scripts and link blocks are left out, so a sitewide footer
+    edit does not make every page claim it was rewritten today.
+    """
+    title = re.search(r"<title[^>]*>(.*?)</title>", s, re.S)
+    desc = re.search(r'name="description"\s+content="([^"]*)"', s)
+    body = re.sub(r"(?is)^.*?<body[^>]*>", " ", s, count=1)
+    body = re.sub(r"(?is)<(script|style|nav|footer)[^>]*>.*?</\1>", " ", body)
+    body = re.sub(r"(?s)<!-- seo:mesh -->.*?<!-- /seo:mesh -->", " ", body)
+    body = re.sub(r'(?is)<section class="related">.*?</section>', " ", body)
+    text = " ".join([title.group(1) if title else "", desc.group(1) if desc else "", body])
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", text)).split())
+
+
+def content_changed(path):
+    """True when the page's own text differs from the last commit."""
+    old = subprocess.run(["git", "show", f"HEAD:{rel(path)}"], cwd=ROOT,
+                         capture_output=True, text=True, encoding="utf-8")
+    if old.returncode != 0:
+        return True
+    return prose(old.stdout) != prose(open(path, encoding="utf-8").read())
+
+
 # ------------------------------------------------------------------ chrome
 
 def _extract(pattern, text):
@@ -123,7 +207,7 @@ def _extract(pattern, text):
 
 def chrome():
     """Return (nav, footer) HTML copied from an existing content page."""
-    src = open(f"{ROOT}/promotion/hip-hop-promotion-houston.html", encoding="utf-8").read()
+    src = open(f"{ROOT}/promotion/hip-hop-promotion.html", encoding="utf-8").read()
     return (_extract(r'<nav class="cnav">.*?</nav>', src),
             _extract(r'<footer class="cfooter">.*?</footer>', src))
 
@@ -134,7 +218,8 @@ HEAD_ASSETS = """    <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/content.css">"""
+    <link rel="stylesheet" href="/assets/content.css">
+    <script defer src="/site-analytics.js"></script>"""
 
 
 def head(title, desc, url, og_type="website", extra_ld=()):

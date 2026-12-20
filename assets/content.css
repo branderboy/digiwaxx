@@ -99,6 +99,7 @@ article h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; margin-bot
 
 /* --- BODY SECTIONS --- */
 .body-section { margin: 2.4rem 0; }
+.body-section[id] { scroll-margin-top: 90px; } /* clear the sticky menu */
 .body-section h2 { font-size: 1.7rem; margin-bottom: 0.9rem; letter-spacing: 0.01em; }
 .body-section h3 { font-size: 1.25rem; margin: 1.4rem 0 0.6rem; color: var(--pink); }
 

@@ -9,8 +9,11 @@ Splitting per section also makes Search Console useful: coverage is reported per
 submitted sitemap, so "which section is not getting indexed" becomes a question
 you can answer by looking rather than guessing.
 
-lastmod is real, not invented: it comes from the file's last git commit date, or
-today's date when the file has uncommitted changes.
+lastmod is real, not invented: it moves to today only when the page's own text
+differs from the last commit (lib.content_changed), so a sitewide footer edit
+does not mark every page as new. Otherwise the date already in the sitemap
+stands, or the file's last git commit date for a page that has none. Run the
+build before committing a content edit.
 
 Usage: build_sitemap.py [--apply]
 """
@@ -25,13 +28,13 @@ OUTDIR = f"{ROOT}/sitemaps"
 EXCLUDE = {"/404", "/admin", "/submit"}
 
 
-def dirty_files():
-    try:
-        out = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
-                             capture_output=True, text=True, check=True).stdout
-    except Exception:
-        return set()
-    return {line[3:].strip() for line in out.splitlines() if line.strip()}
+def current_lastmod():
+    """url path -> lastmod, from the sitemaps already on disk."""
+    out = {}
+    for f in glob.glob(f"{OUTDIR}/*.xml"):
+        for u, d in re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", open(f, encoding="utf-8").read()):
+            out[u[len(SITE):] or "/"] = d
+    return out
 
 
 def git_date(rel):
@@ -44,7 +47,7 @@ def git_date(rel):
 
 
 def url_for(path):
-    rel = os.path.relpath(path, ROOT)[:-5]
+    rel = lib.rel(path)[:-5]
     if rel == "index":
         return "/"
     if rel.endswith("/index"):
@@ -81,18 +84,20 @@ def urlset(entries):
 
 def main():
     apply = "--apply" in sys.argv
-    dirty = dirty_files()
+    known = current_lastmod()
 
     def entry(path):
-        rel = os.path.relpath(path, ROOT)
-        return url_for(path), (TODAY if rel in dirty else git_date(rel))
+        url = url_for(path)
+        if lib.content_changed(path):
+            return url, TODAY
+        return url, known.get(url) or git_date(lib.rel(path))
 
     groups = {}
     core = [entry(f"{ROOT}/index.html"), entry(f"{ROOT}/university.html")]
     for section in lib.SECTIONS:
         core.append(entry(f"{ROOT}/{section}/index.html"))
         pages = [entry(f) for f in sorted(glob.glob(f"{ROOT}/{section}/*.html"))
-                 if not f.endswith("/index.html")]
+                 if os.path.basename(f) != "index.html"]
         groups[section] = sorted(pages)
     groups["core"] = core
 

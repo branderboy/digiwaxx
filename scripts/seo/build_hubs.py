@@ -71,11 +71,11 @@ SECTIONS = {
         label="Cities, Genres &amp; Platforms",
         h1="Music Promotion by City, Genre &amp; Platform",
         title="Music Promotion by City, Genre &amp; Platform",
-        desc="How records break city by city and genre by genre: DJ circuits in 19 markets, plus playbooks for hip hop, Afrobeats, R&amp;B, Latin, reggae, gospel and streaming.",
+        desc="How records break city by city and genre by genre: DJ circuits in 11 U.S. markets, plus guides for hip hop, Afrobeats, R&amp;B, Latin, reggae, gospel and streaming.",
         sub="Records do not break nationally. They break in rooms, in cities, in scenes. Here is how each one works.",
         intro=[
             "A record breaks in a place before it breaks anywhere else. The DJs who run Houston are not the DJs who run Detroit, the rooms that matter in Atlanta are not the rooms that matter in the Bay, and a gospel record moves through a completely different circuit than a drill record in the same city.",
-            "These pages map that. City pages cover the local DJ circuit, the rooms and stations that matter, and how to service a record into that market. Genre pages cover how a style actually travels. Genre-and-city pages sit at the intersection, which is usually where the real answer is. Platform pages cover the streaming side once the DJ side is working.",
+            "These pages map that. City pages cover the local DJ circuit, the rooms and stations that matter, and how to service a record into that market. Each one has a section for the genres that matter there. Genre pages cover how a style actually travels. Platform pages cover the streaming side once the DJ side is working.",
         ]),
     "compare": dict(
         label="Comparisons",
@@ -115,8 +115,6 @@ PROMO_GROUPS = [
      "How records break market by market: the local DJ circuit, the rooms that matter, and how to service a record into each city."),
     ("genres", "Music Promotion by Genre",
      "How each style actually travels, who moves it, and what a record needs before the right DJs will touch it."),
-    ("genre-cities", "Genre &times; City Playbooks",
-     "The intersection, which is usually where the real answer lives: a specific genre inside a specific market."),
     ("platforms", "Promotion by Platform",
      "The streaming and video side, once the DJ side is working."),
 ]

@@ -141,6 +141,8 @@ HUB_TITLES = {
 # ------------------------------------------------------------ content pages
 
 def place_node(city_key):
+    if city_key in lib.REGION_CITIES:
+        return [place_node(c) for c in lib.REGION_CITIES[city_key]]
     return {"@type": "City", "name": lib.city_label(city_key),
             "address": {"@type": "PostalAddress",
                         "addressLocality": lib.city_label(city_key),
@@ -164,7 +166,8 @@ def enrich_page(path, s, section, slug, cat):
         j["inLanguage"] = "en-US"
         j["articleSection"] = SECTION_LABEL.get(section, section.title())
         j["wordCount"] = word_count(s)
-        j["dateModified"] = TODAY
+        if lib.content_changed(path):
+            j["dateModified"] = TODAY
         j["image"] = {"@type": "ImageObject", "url": f"{SITE}/assets/share-card.png",
                       "width": 1200, "height": 630}
         about = [{"@type": "Thing", "name": "Music promotion"}]

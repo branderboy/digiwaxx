@@ -17,7 +17,7 @@ SKIP = ("/api/", "/scripts/", "/seo-audit/", "google564ae809c7f9d6c9")
 
 def url_for(path):
     """Map a file on disk to the URL Vercel serves it at (cleanUrls: true)."""
-    rel = os.path.relpath(path, ROOT)[:-5]
+    rel = os.path.relpath(path, ROOT).replace(os.sep, "/")[:-5]
     if rel == "index":
         return "/"
     if rel.endswith("/index"):
@@ -40,7 +40,8 @@ def normalize(href):
 
 def main():
     verbose = "--verbose" in sys.argv
-    files = [f for f in sorted(glob.glob(f"{ROOT}/*.html")) + sorted(glob.glob(f"{ROOT}/*/*.html"))
+    files = [f for f in (p.replace(os.sep, "/") for p in
+                         sorted(glob.glob(f"{ROOT}/*.html")) + sorted(glob.glob(f"{ROOT}/*/*.html")))
              if not any(s in f for s in SKIP)]
     pages = {url_for(f): f for f in files}
 

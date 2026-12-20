@@ -1512,48 +1512,10 @@
             background: rgba(40, 10, 30, 0.8);
         }
 
-        /* --- SOCIAL PROOF TOAST --- */
-        .social-proof {
-            position: fixed;
-            left: 20px;
-            bottom: 20px;
-            z-index: 1500;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: #ffffff;
-            border: 1px solid rgba(0, 0, 0, 0.1);
-            border-radius: 12px;
-            padding: 12px 38px 12px 14px;
-            max-width: 330px;
-            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
-            transform: translateY(160%);
-            opacity: 0;
-            transition: transform 0.45s ease, opacity 0.45s ease;
-            font-family: var(--font-body);
-        }
-        .social-proof.show { transform: translateY(0); opacity: 1; }
-        .sp-avatar {
-            width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-            display: flex; align-items: center; justify-content: center;
-            font-family: var(--font-head); font-weight: 800; font-size: 1.1rem;
-            color: #fff;
-            background: linear-gradient(135deg, #d24d80, #a82e5e);
-        }
-        .sp-text { line-height: 1.3; text-align: left; }
-        .sp-name { color: #1a0a18; font-weight: 600; font-size: 0.9rem; }
-        .sp-name b { color: #a82e5e; font-weight: 700; }
-        .sp-meta { color: rgba(0, 0, 0, 0.55); font-size: 0.78rem; margin-top: 2px; }
-        .sp-check { color: #1a9e57; font-weight: 700; }
-        .sp-close {
-            position: absolute; top: 6px; right: 10px;
-            background: none; border: none; color: rgba(0, 0, 0, 0.4);
-            font-size: 1.1rem; cursor: pointer; line-height: 1;
-        }
-        .sp-close:hover { color: #000; }
-        @media (max-width: 600px) {
-            .social-proof { left: 12px; right: 12px; bottom: 12px; max-width: none; }
-        }
+        .footer-markets { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.1rem; max-width: 900px; margin: 1.2rem auto; }
+        .footer-markets h2 { flex-basis: 100%; margin: 0 0 0.2rem; font-size: 1rem; color: #fff; }
+        .footer-markets a { color: var(--text-muted); font-size: 0.9rem; line-height: 1.8; }
+        .footer-markets a:hover, .footer-markets a:focus-visible { color: #fff; }
 
         .footer p {
             font-size: 0.85rem;
@@ -1942,6 +1904,7 @@
             html, body { overflow-x: hidden; }
         }
     </style>
+    <script defer src="/site-analytics.js"></script>
 </head>
 <body>
 
@@ -2296,48 +2259,30 @@
             <p style="margin-bottom: 0.5rem;"><a href="/answers/is-spotify-playlist-promotion-worth-it" style="color: var(--text-muted);">Is Spotify playlist promotion worth it? The honest answer &rarr;</a></p>
             <p style="margin-bottom: 0.5rem;"><a href="/university" style="color: var(--text-muted);">Free artist resources: Digiwaxx University &rarr;</a></p>
             <p style="margin-bottom: 0.5rem;"><a href="/contact" style="color: var(--text-muted);">Contact us: campaigns, partnerships &amp; artist support &rarr;</a></p>
+            <nav class="footer-markets" aria-labelledby="marketsHeading">
+                <h2 id="marketsHeading">Music promotion by market</h2>
+                <a href="/promotion/music-promotion-new-york">New York</a>
+                <a href="/promotion/music-promotion-northeast">Philadelphia and Baltimore</a>
+                <a href="/promotion/music-promotion-washington-dc">Washington DC</a>
+                <a href="/promotion/music-promotion-atlanta">Atlanta</a>
+                <a href="/promotion/music-promotion-south">The South</a>
+                <a href="/promotion/music-promotion-houston">Houston</a>
+                <a href="/promotion/music-promotion-miami">Miami</a>
+                <a href="/promotion/music-promotion-chicago">Chicago</a>
+                <a href="/promotion/music-promotion-midwest">Detroit</a>
+                <a href="/promotion/music-promotion-los-angeles">Los Angeles</a>
+                <a href="/promotion/music-promotion-oakland">Bay Area</a>
+                <a href="/ca/us-dj-promotion-for-canadian-artists">Canada</a>
+                <a href="/uk/us-dj-promotion-for-uk-labels">United Kingdom</a>
+                <a href="/india/us-dj-promotion-for-indian-artists">India</a>
+                <a href="/africa">Africa</a>
+                <a href="/es/promocion-dj-estados-unidos">Latin America</a>
+                <a href="/labels">All international markets</a>
+            </nav>
             <p data-key="footer_text">&copy; 2026 Digiwaxx Media Group. All rights reserved. Trusted by DJs since 1998.</p>
             <p style="margin-top: 0.5rem;">Website built by <a href="https://tagglefish.com" target="_blank" rel="noopener" style="color: var(--text-muted); text-decoration: underline;">tagglefish.com</a></p>
         </div>
     </footer>
-
-    <!-- SOCIAL PROOF (recent signups) -->
-    <div class="social-proof" id="socialProof" role="status" aria-live="polite">
-        <div class="sp-avatar" id="spAvatar"></div>
-        <div class="sp-text">
-            <div class="sp-name" id="spName"></div>
-            <div class="sp-meta" id="spMeta"></div>
-        </div>
-        <button class="sp-close" id="spClose" type="button" aria-label="Dismiss">&times;</button>
-    </div>
-    <script>
-        (function () {
-            var el = document.getElementById('socialProof');
-            if (!el) return;
-            var names = ['Marcus T.', 'DJ Rello', 'Aisha K.', 'Jamal B.', 'Sofia R.', 'Trey W.', 'Nina P.', 'Andre M.', 'Keisha L.', 'Diego F.', 'Malik J.', 'Bianca S.', 'Quan D.', 'Tasha N.', 'DJ Vibe', 'Rico G.', 'Leila H.', 'Omar C.'];
-            var cities = ['Atlanta, GA', 'Houston, TX', 'Brooklyn, NY', 'Chicago, IL', 'Miami, FL', 'Detroit, MI', 'Los Angeles, CA', 'Oakland, CA', 'Memphis, TN', 'Newark, NJ', 'Charlotte, NC', 'Dallas, TX', 'Philadelphia, PA', 'Baltimore, MD', 'Phoenix, AZ', 'New Orleans, LA'];
-            var actions = ['submitted their record', 'joined the DJ blast', 'got on Elite rotation', 'dropped a new single', 'booked a Starter push', 'sent in their music'];
-            var nameEl = document.getElementById('spName');
-            var metaEl = document.getElementById('spMeta');
-            var avatarEl = document.getElementById('spAvatar');
-            var closeBtn = document.getElementById('spClose');
-            var dismissed = false;
-            function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
-            function showOne() {
-                if (dismissed) return;
-                var name = pick(names), city = pick(cities), action = pick(actions);
-                var mins = Math.floor(Math.random() * 14) + 1;
-                avatarEl.textContent = name.replace('DJ ', '').charAt(0);
-                nameEl.innerHTML = '<b>' + name + '</b> from ' + city;
-                metaEl.innerHTML = '<span class="sp-check">&#10003;</span> ' + action + ' &bull; ' + mins + ' min ago';
-                el.classList.add('show');
-                setTimeout(function () { el.classList.remove('show'); }, 5500);
-                setTimeout(showOne, 14000 + Math.random() * 8000);
-            }
-            closeBtn.addEventListener('click', function () { dismissed = true; el.classList.remove('show'); });
-            setTimeout(showOne, 4000);
-        })();
-    </script>
 
     <!-- SALES FUNNEL -->
     <div class="modal-overlay" id="funnelOverlay">
@@ -2628,7 +2573,7 @@
             }
 
             // Google Analytics
-            if (c.ga_measurement_id) {
+            if (c.ga_measurement_id && c.ga_measurement_id !== window.__siteGaId) {
                 var gs = document.createElement('script');
                 gs.async = true;
                 gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + c.ga_measurement_id;

@@ -36,6 +36,9 @@ titles, so metadata is fixed first; the mesh and sitemap read the hubs.
 | Script | What it does |
 |---|---|
 | `lib.py` | Shared constants, the `/promotion` slug → (genre, city) taxonomy, page catalog, and the nav/footer chrome lifted from existing pages |
+| `city_content.py` | Hand-written copy for the 11 city and regional pages. Edit the pages here, not in the HTML |
+| `build_city_pages.py` | Writes those 11 pages, and keeps the 37 pages retired on 2026-12-19 (`lib.MERGED`) redirected and unlinked |
+| `sync_chrome.py` | Keeps the footer markets column, the "View all N" counts and the `/site-analytics.js` tag the same on every page |
 | `meta_records.py` | Hand-written title and description records for pages Search Console shows ranking with no clicks (title ≤60, description 150-160, no prices, no duplicates; refuses to write otherwise) |
 | `build_question_pages.py` | Builds the pages answering Search Console and Keyword Planner questions: `/answers/is-digiwaxx-still-in-service`, `/guides/how-to-promote-your-music`, `/promotion/soundcloud-promotion` |
 | `fix_meta.py` | Trims titles to ≤60 and descriptions to ≤160 chars at clause boundaries, keeping `og:`/`twitter:` in sync |

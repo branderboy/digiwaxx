@@ -90,7 +90,7 @@ const PLATFORMS = [
       { q: 'Is Audiomack free for artists?', a: 'Yes — uploading is free and unlimited, with monetization available through its creator program. That makes it the lowest-friction platform for testing new material.' },
       { q: 'Does Audiomack replace Spotify and Apple Music?', a: 'No — it complements them. Use Audiomack for speed, testing, and its culture-specific audience; use full distribution for the records you are working seriously.' },
     ],
-    related: ['spotify-playlist-promotion', 'how-to-promote-a-rap-song', 'afrobeats-promotion-houston', 'how-many-songs-should-i-release'],
+    related: ['spotify-playlist-promotion', 'how-to-promote-a-rap-song', 'music-promotion-houston', 'how-many-songs-should-i-release'],
   },
   {
     slug: 'tidal-promotion',

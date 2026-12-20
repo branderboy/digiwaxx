@@ -77,7 +77,7 @@ module.exports = [
       { q: 'What files do DJs need for a rap record?', a: 'Clean, dirty, and instrumental versions as high-quality MP3 or WAV, with correct metadata (artist, title, BPM). No clean version means no radio mixshows and far fewer club spins.' },
       { q: 'How much should I spend promoting a rap single?', a: 'Independent rap singles get meaningful promotion started in the low hundreds of dollars when the money goes to DJ service and content, rather than low-quality playlist placements or botted streams.' },
     ],
-    related: ['how-to-get-djs-to-play-my-song', 'get-club-plays', 'does-dj-promotion-still-work', 'hip-hop-promotion-atlanta'],
+    related: ['how-to-get-djs-to-play-my-song', 'get-club-plays', 'does-dj-promotion-still-work', 'music-promotion-atlanta'],
   },
   {
     slug: 'how-to-get-djs-to-play-my-song',

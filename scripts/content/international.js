@@ -555,7 +555,7 @@ const PAGES = [
     relatedBlocks: () => [
       related('Más de Digiwaxx', [
         { href: '/promotion/latin-music-promotion', cat: 'Género', t: 'Latin Music Promotion' },
-        { href: '/promotion/latin-promotion-miami', cat: 'Género × Ciudad', t: 'Latin Promotion in Miami' },
+        { href: '/promotion/music-promotion-miami#latin', cat: 'Género × Ciudad', t: 'Latin Promotion in Miami' },
       ]),
     ],
     artistCta: { kicker: '¿Eres artista?', h2: 'La campaña estándar empieza en $175.', sub: 'El formulario de arriba es para sellos y distribuidoras. Un sencillo llega a la misma red de más de 30,000 DJs por el proceso estándar.', btn: 'Promote My Record' },
@@ -596,10 +596,10 @@ const PAGES = [
     relatedBlocks: () => [
       related('Afrobeats in the Diaspora Cities', [
         { href: '/promotion/afrobeats-promotion', cat: 'Genre', t: 'Afrobeats Promotion' },
-        { href: '/promotion/afrobeats-promotion-new-york', cat: 'Genre × City', t: 'Afrobeats Promotion in New York' },
-        { href: '/promotion/afrobeats-promotion-atlanta', cat: 'Genre × City', t: 'Afrobeats Promotion in Atlanta' },
-        { href: '/promotion/afrobeats-promotion-houston', cat: 'Genre × City', t: 'Afrobeats Promotion in Houston' },
-        { href: '/promotion/afrobeats-promotion-dmv', cat: 'Genre × City', t: 'Afrobeats Promotion in the DMV' },
+        { href: '/promotion/music-promotion-new-york#afrobeats', cat: 'Genre × City', t: 'Afrobeats Promotion in New York' },
+        { href: '/promotion/music-promotion-atlanta#afrobeats', cat: 'Genre × City', t: 'Afrobeats Promotion in Atlanta' },
+        { href: '/promotion/music-promotion-houston#afrobeats', cat: 'Genre × City', t: 'Afrobeats Promotion in Houston' },
+        { href: '/promotion/music-promotion-washington-dc#afrobeats', cat: 'Genre × City', t: 'Afrobeats Promotion in the DMV' },
       ]),
     ],
     artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $175.', sub: 'The form above is for labels, teams and catalogues. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
@@ -638,9 +638,9 @@ const PAGES = [
     form: EN_FORM('Request a Nigeria Campaign', 'Request Afrobeats DJ Promotion', filters('Nigeria', 'Afrobeats')),
     relatedBlocks: () => [
       related('Where Your Diaspora Dances', [
-        { href: '/promotion/afrobeats-promotion-new-york', cat: 'Genre × City', t: 'Afrobeats Promotion in New York' },
-        { href: '/promotion/afrobeats-promotion-houston', cat: 'Genre × City', t: 'Afrobeats Promotion in Houston' },
-        { href: '/promotion/afrobeats-promotion-atlanta', cat: 'Genre × City', t: 'Afrobeats Promotion in Atlanta' },
+        { href: '/promotion/music-promotion-new-york#afrobeats', cat: 'Genre × City', t: 'Afrobeats Promotion in New York' },
+        { href: '/promotion/music-promotion-houston#afrobeats', cat: 'Genre × City', t: 'Afrobeats Promotion in Houston' },
+        { href: '/promotion/music-promotion-atlanta#afrobeats', cat: 'Genre × City', t: 'Afrobeats Promotion in Atlanta' },
         { href: '/guides/how-nigerian-artists-promote-afrobeats-to-us-djs', cat: 'Guide', t: 'How Nigerian Artists Reach U.S. DJs' },
       ]),
     ],
@@ -721,8 +721,8 @@ const PAGES = [
     form: EN_FORM('Request a Ghana Campaign', 'Request a Ghana Campaign', filters('Ghana', 'Afrobeats')),
     relatedBlocks: () => [
       related('Keep Going', [
-        { href: '/promotion/afrobeats-promotion-new-york', cat: 'Genre × City', t: 'Afrobeats Promotion in New York' },
-        { href: '/promotion/afrobeats-promotion-dmv', cat: 'Genre × City', t: 'Afrobeats Promotion in the DMV' },
+        { href: '/promotion/music-promotion-new-york#afrobeats', cat: 'Genre × City', t: 'Afrobeats Promotion in New York' },
+        { href: '/promotion/music-promotion-washington-dc#afrobeats', cat: 'Genre × City', t: 'Afrobeats Promotion in the DMV' },
         { href: '/guides/how-to-release-african-music-to-us-djs', cat: 'Guide', t: 'Releasing African Music to U.S. DJs' },
       ]),
     ],
@@ -804,9 +804,9 @@ const PAGES = [
     relatedBlocks: () => [
       related('Afrobeats by City', [
         { href: '/promotion/afrobeats-promotion', cat: 'Genre', t: 'Afrobeats Promotion' },
-        { href: '/promotion/afrobeats-promotion-new-york', cat: 'Genre × City', t: 'Afrobeats Promotion in New York' },
-        { href: '/promotion/afrobeats-promotion-atlanta', cat: 'Genre × City', t: 'Afrobeats Promotion in Atlanta' },
-        { href: '/promotion/afrobeats-promotion-houston', cat: 'Genre × City', t: 'Afrobeats Promotion in Houston' },
+        { href: '/promotion/music-promotion-new-york#afrobeats', cat: 'Genre × City', t: 'Afrobeats Promotion in New York' },
+        { href: '/promotion/music-promotion-atlanta#afrobeats', cat: 'Genre × City', t: 'Afrobeats Promotion in Atlanta' },
+        { href: '/promotion/music-promotion-houston#afrobeats', cat: 'Genre × City', t: 'Afrobeats Promotion in Houston' },
       ]),
     ],
     artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $175.', sub: 'The form above is for labels and teams. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
@@ -877,7 +877,7 @@ const PAGES = [
     },
     relatedBlocks: () => [
       related('Más de Digiwaxx', [
-        { href: '/promotion/latin-promotion-houston', cat: 'Género × Ciudad', t: 'Latin Promotion in Houston' },
+        { href: '/promotion/music-promotion-houston#latin', cat: 'Género × Ciudad', t: 'Latin Promotion in Houston' },
         { href: '/promotion/latin-music-promotion', cat: 'Género', t: 'Latin Music Promotion' },
         { href: '/es/promocion-dj-estados-unidos', cat: 'Latinoamérica', t: 'Promoción para DJs en EE. UU.' },
       ]),
@@ -942,7 +942,7 @@ const PAGES = [
     relatedBlocks: () => [
       related('Mais da Digiwaxx', [
         { href: '/labels', cat: 'International', t: 'U.S. DJ Promotion for International Labels' },
-        { href: '/promotion/latin-promotion-miami', cat: 'Cidade', t: 'Latin Promotion in Miami' },
+        { href: '/promotion/music-promotion-miami#latin', cat: 'Cidade', t: 'Latin Promotion in Miami' },
       ]),
     ],
     artistCta: { kicker: 'Artista com uma faixa?', h2: 'A campanha padrão começa em US$ 175.', sub: 'O formulário acima é para selos e equipes. Uma faixa chega à mesma rede de mais de 30.000 DJs pelo processo padrão.', btn: 'Promote My Record' },
@@ -1175,7 +1175,7 @@ const PAGES = [
     relatedBlocks: () => [
       related('Aussi chez Digiwaxx', [
         { href: '/africa', cat: 'Afrique', t: 'African Music Promotion Hub' },
-        { href: '/promotion/afrobeats-promotion-new-york', cat: 'Genre × Ville', t: 'Afrobeats Promotion in New York' },
+        { href: '/promotion/music-promotion-new-york#afrobeats', cat: 'Genre × Ville', t: 'Afrobeats Promotion in New York' },
       ]),
     ],
     artistCta: { kicker: 'Artiste avec un seul titre ?', h2: 'La campagne standard commence à 175 $.', sub: 'Le formulaire ci-dessus est pour les labels et équipes. Un titre seul atteint le même réseau de plus de 30 000 DJs par le parcours standard.', btn: 'Promote My Record' },

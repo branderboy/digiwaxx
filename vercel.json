@@ -73,6 +73,191 @@
       "source": "/ph",
       "destination": "/ph/us-dj-promotion-for-filipino-artists",
       "permanent": false
+    },
+    {
+      "source": "/promotion/afrobeats-promotion-atlanta",
+      "destination": "/promotion/music-promotion-atlanta",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/afrobeats-promotion-dmv",
+      "destination": "/promotion/music-promotion-washington-dc",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/afrobeats-promotion-houston",
+      "destination": "/promotion/music-promotion-houston",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/afrobeats-promotion-new-york",
+      "destination": "/promotion/music-promotion-new-york",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/drill-promotion-brooklyn",
+      "destination": "/promotion/music-promotion-new-york",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/drill-promotion-chicago",
+      "destination": "/promotion/music-promotion-chicago",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/gospel-promotion-atlanta",
+      "destination": "/promotion/music-promotion-atlanta",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/gospel-promotion-chicago",
+      "destination": "/promotion/music-promotion-chicago",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/hip-hop-promotion-atlanta",
+      "destination": "/promotion/music-promotion-atlanta",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/hip-hop-promotion-bay-area",
+      "destination": "/promotion/music-promotion-oakland",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/hip-hop-promotion-chicago",
+      "destination": "/promotion/music-promotion-chicago",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/hip-hop-promotion-dallas",
+      "destination": "/promotion/music-promotion-south",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/hip-hop-promotion-detroit",
+      "destination": "/promotion/music-promotion-midwest",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/hip-hop-promotion-dmv",
+      "destination": "/promotion/music-promotion-washington-dc",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/hip-hop-promotion-houston",
+      "destination": "/promotion/music-promotion-houston",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/hip-hop-promotion-los-angeles",
+      "destination": "/promotion/music-promotion-los-angeles",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/hip-hop-promotion-memphis",
+      "destination": "/promotion/music-promotion-south",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/hip-hop-promotion-miami",
+      "destination": "/promotion/music-promotion-miami",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/hip-hop-promotion-new-orleans",
+      "destination": "/promotion/music-promotion-south",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/hip-hop-promotion-new-york",
+      "destination": "/promotion/music-promotion-new-york",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/hip-hop-promotion-philadelphia",
+      "destination": "/promotion/music-promotion-northeast",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/latin-promotion-houston",
+      "destination": "/promotion/music-promotion-houston",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/latin-promotion-miami",
+      "destination": "/promotion/music-promotion-miami",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/music-promotion-baltimore",
+      "destination": "/promotion/music-promotion-northeast",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/music-promotion-charlotte",
+      "destination": "/promotion/music-promotion-south",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/music-promotion-dallas",
+      "destination": "/promotion/music-promotion-south",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/music-promotion-detroit",
+      "destination": "/promotion/music-promotion-midwest",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/music-promotion-memphis",
+      "destination": "/promotion/music-promotion-south",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/music-promotion-nashville",
+      "destination": "/promotion/music-promotion-south",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/music-promotion-new-orleans",
+      "destination": "/promotion/music-promotion-south",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/music-promotion-philadelphia",
+      "destination": "/promotion/music-promotion-northeast",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/reggae-promotion-miami",
+      "destination": "/promotion/music-promotion-miami",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/reggae-promotion-new-york",
+      "destination": "/promotion/music-promotion-new-york",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/rnb-promotion-atlanta",
+      "destination": "/promotion/music-promotion-atlanta",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/rnb-promotion-chicago",
+      "destination": "/promotion/music-promotion-chicago",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/rnb-promotion-dmv",
+      "destination": "/promotion/music-promotion-washington-dc",
+      "permanent": true
+    },
+    {
+      "source": "/promotion/rnb-promotion-houston",
+      "destination": "/promotion/music-promotion-houston",
+      "permanent": true
     }
   ],
   "headers": [

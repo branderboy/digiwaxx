@@ -111,7 +111,7 @@ def sync(s, prop, new):
 
 
 def process(path, apply):
-    rel = os.path.relpath(path, ROOT)
+    rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
     s = orig = open(path, encoding="utf-8").read()
     changes = []
 

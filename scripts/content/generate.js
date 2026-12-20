@@ -20,8 +20,6 @@ const pages = [
   ...require('./data/faq'),
   ...require('./data/platforms'),
   ...require('./data/genres'),
-  ...require('./data/cities').pages,
-  ...require('./data/combos'),
   ...require('./data/compare'),
   ...require('./data/journey'),
   ...require('./data/tools'),
@@ -34,6 +32,8 @@ for (const p of pages) {
   if (bySlug[p.slug]) throw new Error(`Duplicate slug: ${p.slug}`);
   bySlug[p.slug] = p;
 }
+// City pages are built by scripts/seo/build_city_pages.py; link to them only.
+for (const p of require('./data/cities').PAGES) bySlug[p.slug] = p;
 bySlug.__all = pages;
 let brokenLinks = 0;
 for (const p of pages) {
