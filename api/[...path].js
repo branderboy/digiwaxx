@@ -661,7 +661,7 @@ module.exports = async (req, res) => {
           const row = (k, v) => v ? `<tr><td style="padding:6px 12px 6px 0;color:#888;white-space:nowrap;vertical-align:top;">${k}</td><td style="padding:6px 0;color:#111;">${v}</td></tr>` : '';
           const link = u => u ? `<a href="${escHtml(u)}">${escHtml(u)}</a>` : '';
           const html = `<div style="font-family:sans-serif;max-width:600px;">` +
-            `<h2 style="color:#111;">New Music Files Submitted</h2>` +
+            `<h2 style="color:#111;">New Music Links Submitted</h2>` +
             `<table style="font-size:14px;border-collapse:collapse;">` +
             row('Song', `<strong>${escHtml(song_title)}</strong>`) +
             row('Artist', escHtml(artist_name)) +
@@ -685,7 +685,7 @@ module.exports = async (req, res) => {
             `<p style="font-size:13px;color:#888;">Review it in the admin panel under the Assets tab.</p>` +
             `</div>`;
           const fromAddr = conf.email_from || 'Digiwaxx <noreply@digiwaxx.com>';
-          const subject = 'New Music Files: ' + artist_name + ' - ' + song_title;
+          const subject = 'New Music Links: ' + artist_name + ' - ' + song_title;
           const recipients = ['cl@digiwaxx.com', 'business@digiwaxx.com', 'kawani@digiwaxx.com'];
           for (const to of recipients) {
             try { await sendResendEmail(conf.resend_api_key, fromAddr, to, subject, html); }

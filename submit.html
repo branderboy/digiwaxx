@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
-    <title>DIGIWAXX | Submit Your Music Files</title>
+    <title>DIGIWAXX | Submit Your Music Links</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -146,8 +146,8 @@
         <div class="brand"><a href="/">DIGIWAXX</a></div>
 
         <div id="formView">
-            <h1>Submit Your Music Files</h1>
-            <p class="sub">You paid, now let's get your record moving. Send us everything below so we can push it to the DJ network.</p>
+            <h1>Submit Your Music Links</h1>
+            <p class="sub">You paid, now let's get your record moving. Send us your links below so we can push it to the DJ network. We take links only, not file uploads or attachments.</p>
 
             <form id="assetForm" novalidate>
                 <div class="card">
@@ -178,7 +178,7 @@
 
                 <div class="card">
                     <h2>Your Music</h2>
-                    <p class="hint">Paste download links to your files (Google Drive, Dropbox, MediaFire, WeTransfer, etc.). Make sure each link is set to "anyone with the link can view". One folder link with everything in it is enough, or link each file. Leave blank anything you don't have.</p>
+                    <p class="hint">Upload your music to your own storage first, then paste the download links here (Google Drive, Dropbox, MediaFire, WeTransfer, etc.). Make sure each link is set to "anyone with the link can view". One folder link with everything in it is enough, or link each file. Leave blank anything you don't have.</p>
                     <div class="field">
                         <label for="folderUrl">Folder Link (Everything in One Place)</label>
                         <input type="url" id="folderUrl" name="folder_url" placeholder="https://..." inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="1000" data-url>
@@ -241,13 +241,13 @@
                 </div>
 
                 <div class="form-error" id="formError" role="alert"></div>
-                <button type="submit" class="submit-btn" id="submitBtn">Send My Files &rarr;</button>
+                <button type="submit" class="submit-btn" id="submitBtn">Send My Links &rarr;</button>
             </form>
         </div>
 
         <div class="success" id="successView">
             <div class="check">&#9989;</div>
-            <h2>Files Received!</h2>
+            <h2>Links Received!</h2>
             <p>We've got everything. Our team will verify your payment and start pushing your record to the Digiwaxx DJ network. Keep an eye on your email.</p>
         </div>
     </div>
@@ -332,7 +332,7 @@
                 fail('Network error. Please check your connection and try again.');
             }
             btn.disabled = false;
-            btn.textContent = 'Send My Files →';
+            btn.textContent = 'Send My Links →';
         });
     </script>
 </body>
