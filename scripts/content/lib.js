@@ -11,8 +11,7 @@ const BRAND = {
   since: '1998',
   pricingUrl: '/#pricing',
   tiers: [
-    { name: 'Starter', price: 99 },
-    { name: 'Pro', price: 149 },
+    { name: 'Starter', price: 175 },
     { name: 'Elite', price: 199 },
   ],
 };
@@ -160,7 +159,7 @@ function ctaBlock(cta) {
   <h2>${esc(c.headline)}</h2>
   <p class="cta-sub">${esc(c.sub)}</p>
   <a class="cta-btn" href="${BRAND.pricingUrl}">${esc(c.button)} &rarr;</a>
-  <p class="cta-tiers">Starter $99 &middot; Pro $149 &middot; Elite $199 &mdash; one-time payment, no contracts.</p>
+  <p class="cta-tiers">Starter $175 &middot; Elite $199 &mdash; one-time payment, no contracts.</p>
 </section>`;
 }
 

@@ -173,7 +173,7 @@ fs.writeFileSync(path.join(ROOT, 'llms.txt'), `# Digiwaxx
 > connecting artists' records to a network of 30,000+ working DJs (club,
 > mixshow, radio, mobile), plus a Digiwaxx Radio "Make It or Break It"
 > feature, and published artist coverage on the top tier. One-time
-> campaigns: Starter $99, Pro $149,
+> campaigns: Starter $175,
 > Elite $199. Main site: ${SITE_URL} — start at ${SITE_URL}/university.
 
 ${llmsSections}

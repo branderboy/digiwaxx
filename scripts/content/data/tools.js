@@ -107,8 +107,8 @@ const calculatorBody = `
         'Non-negotiable — this multiplies who can play the record.']);
       remaining -= pack;
     }
-    var dj = Math.min(remaining, Math.max(99, remaining * 0.45));
-    if (remaining > 0) {
+    var dj = remaining < 175 ? 0 : Math.max(175, remaining * 0.45);
+    if (dj > 0) {
       lines.push(['DJ service (record pool campaign)', dj,
         'Real-world exposure and the proof every other channel responds to.']);
       remaining -= dj;
@@ -126,7 +126,7 @@ const calculatorBody = `
       return '<div class="calc-line"><span>' + l[0] + '</span><span class="v">' + money(l[1]) + '</span></div>';
     }).join('');
     $('calcTotal').textContent = money(budget);
-    $('calcNote').textContent = budget < 200
+    $('calcNote').textContent = dj === 0 ? 'A DJ campaign starts at $175. Put this budget into packaging and free content first, then save toward DJ service.' : budget < 200
       ? 'Tight budget? Prioritize packaging and DJ service — skip paid content until the record has real reactions to film.'
       : (pre ? 'Spend the DJ service line 2–3 weeks before release day so rooms are testing the record in week one.'
              : 'Released records take DJ service every day — the pool doesn’t care about your release date, only whether the record works.');

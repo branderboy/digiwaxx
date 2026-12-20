@@ -46,13 +46,13 @@ module.exports = [
     metaTitle: 'How Much Does Music Promotion Cost in 2026? Real Numbers | Digiwaxx',
     description: 'Real music promotion price ranges: DJ service, playlist campaigns, radio pushes, PR — what each costs, what’s worth it first, and where budgets get wasted.',
     question: 'How much does it cost to promote a song?',
-    quickAnswer: 'Meaningful promotion starts around $100–$500 per single: record pool campaigns run $99–$199 (Digiwaxx tiers), playlist campaigns typically hundreds, indie radio pushes hundreds to low thousands, PR retainers $500–$2,000+/month. Spend on packaging and DJ service before ads.',
+    quickAnswer: 'Meaningful promotion starts around $175–$500 per single: record pool campaigns run $175–$199 (Digiwaxx tiers), playlist campaigns typically hundreds, indie radio pushes hundreds to low thousands, PR retainers $500–$2,000+/month. Spend on packaging and DJ service before ads.',
     longAnswer: 'Prices confuse artists because channels are priced differently: one-time campaigns, per-pitch credits, monthly retainers, and ad budgets all get called "promotion." Here are honest ranges by channel, and — more useful — the order to spend in so early dollars build assets instead of impressions.',
     sections: [
       {
         h2: 'Typical Ranges by Channel',
         html: `<ul>
-<li><strong>Record pool / DJ campaign:</strong> ~$99–$199 one-time (Digiwaxx: Starter $99, Pro $149, Elite $199)</li>
+<li><strong>Record pool / DJ campaign:</strong> ~$175–$199 one-time (Digiwaxx: Starter $175, Elite $199)</li>
 <li><strong>Per-pitch platforms (SubmitHub/Groover style):</strong> a few dollars per contact; $50–$200 covers a serious testing round</li>
 <li><strong>Playlist campaign platforms:</strong> commonly $200–$1,000+ per campaign depending on reach</li>
 <li><strong>Independent radio campaigns:</strong> hundreds to low thousands for mixshow/college pushes; serious commercial rotation campaigns cost far more</li>
@@ -64,7 +64,7 @@ module.exports = [
         h2: 'The Spending Order That Works',
         html: `<ol>
 <li><strong>Packaging first</strong> (mastering, clean edit, instrumental — under $200 if outsourced): multiplies every later dollar</li>
-<li><strong>DJ service second</strong> ($99–$199): real-world exposure plus reusable proof</li>
+<li><strong>DJ service second</strong> ($175–$199): real-world exposure plus reusable proof</li>
 <li><strong>Content third</strong> (can be $0 with a phone): converts the exposure</li>
 <li><strong>Pitching/playlists fourth</strong>, with receipts attached</li>
 <li><strong>Ads and PR last</strong>, once data shows what converts and there is a story to tell</li>
@@ -77,7 +77,7 @@ module.exports = [
       },
     ],
     faq: [
-      { q: 'Can I promote a song with $100?', a: 'Yes — $99 covers a Starter DJ campaign, which buys the highest-leverage exposure available at that price. Add free content around any reactions and you have a real, if lean, campaign.' },
+      { q: 'Can I promote a song with $100?', a: 'Not with a full DJ campaign, which starts at $175 at Digiwaxx. Put $100 into a clean edit and a solid master, push free content and direct outreach, and save toward DJ service.' },
       { q: 'How much do labels spend promoting a single?', a: 'Majors spend tens to hundreds of thousands per priority single across radio, DSP, and media. The point of independent channels is renting the same mechanisms at single-record scale.' },
     ],
     related: ['release-budget-calculator', 'should-i-pay-for-music-promotion', 'is-spotify-playlist-promotion-worth-it', 'music-promotion-service'],
@@ -115,7 +115,7 @@ module.exports = [
     ],
     faq: [
       { q: 'Is it bad to pay for promotion as a new artist?', a: 'No — every label in history has paid for promotion; it is how records reach strangers. What is bad is paying before the record is packaged, or paying for fake numbers instead of access.' },
-      { q: 'What is the minimum sensible spend?', a: 'Roughly $100–$300 per single covers packaging gaps plus a DJ campaign — the two highest-leverage purchases. Below that, spend time instead: content, outreach, and the free halves of every channel.' },
+      { q: 'What is the minimum sensible spend?', a: 'Roughly $175–$300 per single covers packaging gaps plus a DJ campaign — the two highest-leverage purchases. Below that, spend time instead: content, outreach, and the free halves of every channel.' },
     ],
     related: ['how-much-does-music-promotion-cost', 'does-music-promotion-work', 'music-promotion-for-beginners', 'release-budget-calculator'],
   },
@@ -197,9 +197,9 @@ module.exports = [
     title: 'Can Independent Artists Use Digiwaxx?',
     navLabel: 'Can Indie Artists Use Digiwaxx?',
     metaTitle: 'Can Independent Artists Use Digiwaxx? Yes — Here’s How | Digiwaxx',
-    description: 'Yes — most Digiwaxx campaigns are for independent artists. What you need (a finished record), what it costs ($99–$199 one-time), and what happens after you submit.',
+    description: 'Yes — most Digiwaxx campaigns are for independent artists. What you need (a finished record), what it costs ($175–$199 one-time), and what happens after you submit.',
     question: 'Can independent artists use Digiwaxx, or is it labels only?',
-    quickAnswer: 'Yes — independent artists are the majority of Digiwaxx campaigns. You need a finished, mastered record (ideally clean, dirty, and instrumental versions), $99–$199 one-time, and no label, contract, or connections. The network judges records, not rosters.',
+    quickAnswer: 'Yes — independent artists are the majority of Digiwaxx campaigns. You need a finished, mastered record (ideally clean, dirty, and instrumental versions), $175–$199 one-time, and no label, contract, or connections. The network judges records, not rosters.',
     longAnswer: 'Record pools began as label infrastructure, which is why the question is fair — but the modern pool democratized exactly that access. Digiwaxx has serviced independent records alongside label releases for years: same network, same packaging standards, same feedback loop. What is required is professionalism, not a deal.',
     sections: [
       {
@@ -212,7 +212,7 @@ module.exports = [
       },
       {
         h2: 'What a Campaign Looks Like for an Independent',
-        html: `<p>Pick a tier (Starter $99, Pro $149, Elite $199 — one-time, no contracts), submit your files, and the record is serviced to the ${'30,000+'} DJ network with a Digiwaxx Radio “Make It or Break It” feature on top — and on Elite, an SEO-indexed artist write-up. You keep 100% of your masters, royalties, and rights — the campaign never touches ownership. Then read <a href="/answers/what-happens-after-you-submit-music">what happens after you submit</a> and work the reactions.</p>`,
+        html: `<p>Pick a tier (Starter $175, Elite $199 — one-time, no contracts), submit your files, and the record is serviced to the ${'30,000+'} DJ network with a Digiwaxx Radio “Make It or Break It” feature on top — and on Elite, an SEO-indexed artist write-up. You keep 100% of your masters, royalties, and rights — the campaign never touches ownership. Then read <a href="/answers/what-happens-after-you-submit-music">what happens after you submit</a> and work the reactions.</p>`,
       },
     ],
     faq: [

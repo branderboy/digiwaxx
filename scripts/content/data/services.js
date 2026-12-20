@@ -3,8 +3,7 @@
 const OFFER = `<ul>
 <li><strong>Record pool placement</strong> — your record serviced to the Digiwaxx network of 30,000+ club, mixshow, and radio DJs (every tier)</li>
 <li><strong>Digiwaxx Radio &ldquo;Make It or Break It&rdquo; feature</strong> — the record goes up for a verdict on air (every tier)</li>
-<li><strong>Pro adds:</strong> an IG story post on Digiwaxx, and your song featured as a Make It or Break It on the NEW MUSIC WEDNESDAYS DJ Call</li>
-<li><strong>Elite adds:</strong> a Performance Snapshot Report, plus official Digiwaxx.com artist coverage &amp; write-up — SEO-indexed, still working after the campaign</li>
+<li><strong>Elite adds:</strong> an IG story post on Digiwaxx, your song featured as a Make It or Break It on the NEW MUSIC WEDNESDAYS DJ Call, a Performance Snapshot Report, plus official Digiwaxx.com artist coverage &amp; write-up — SEO-indexed, still working after the campaign</li>
 </ul>`;
 
 const releaseCampaign = (fmt) => ({
@@ -28,7 +27,7 @@ const releaseCampaign = (fmt) => ({
   ],
   faq: fmt.faq,
   related: fmt.related,
-  cta: { kicker: 'Ready?', headline: `Launch your ${fmt.name.toLowerCase()} campaign.`, sub: 'Starter $99 · Pro $149 · Elite $199 — one-time payment, no contracts, live since 1998.', button: 'Promote My Record' },
+  cta: { kicker: 'Ready?', headline: `Launch your ${fmt.name.toLowerCase()} campaign.`, sub: 'Starter $175 · Elite $199 — one-time payment, no contracts, live since 1998.', button: 'Promote My Record' },
 });
 
 const FORMATS = [
@@ -92,7 +91,7 @@ const headTerm = (p) => ({
   sections: p.sections,
   faq: p.faq,
   related: p.related,
-  cta: p.cta || { kicker: 'Ready?', headline: 'Submit your record to Digiwaxx.', sub: 'Starter $99 · Pro $149 · Elite $199 — one-time payment, no contracts, live since 1998.', button: 'Promote My Record' },
+  cta: p.cta || { kicker: 'Ready?', headline: 'Submit your record to Digiwaxx.', sub: 'Starter $175 · Elite $199 — one-time payment, no contracts, live since 1998.', button: 'Promote My Record' },
 });
 
 const HEAD_TERMS = [
@@ -118,7 +117,7 @@ const HEAD_TERMS = [
       },
     ],
     faq: [
-      { q: 'How much does the service cost?', a: 'Three one-time tiers: Starter $99, Pro $149, Elite $199. No subscriptions, no contracts — one campaign per record.' },
+      { q: 'How much does the service cost?', a: 'Two one-time packages: Starter $175 and Elite $199. No subscriptions, no contracts — one campaign per record.' },
       { q: 'What do I need to get started?', a: 'A finished, mastered record — ideally with clean, dirty, and instrumental versions — plus artwork and your basic info. Submit and the campaign starts from there.' },
       { q: 'Do you work with unsigned artists?', a: 'Yes — most Digiwaxx campaigns are for independent artists. The network judges records, not rosters.' },
     ],
