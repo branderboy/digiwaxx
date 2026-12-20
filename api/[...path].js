@@ -39,6 +39,12 @@ async function initDB() {
     );
     ALTER TABLE paypal_clicks ADD COLUMN IF NOT EXISTS contact_email TEXT;
     ALTER TABLE paypal_clicks ADD COLUMN IF NOT EXISTS contact_phone TEXT;
+    ALTER TABLE paypal_clicks ADD COLUMN IF NOT EXISTS contact_name TEXT;
+    ALTER TABLE paypal_clicks ADD COLUMN IF NOT EXISTS artist_name TEXT;
+    ALTER TABLE paypal_clicks ADD COLUMN IF NOT EXISTS song_title TEXT;
+    ALTER TABLE paypal_clicks ADD COLUMN IF NOT EXISTS music_link TEXT;
+    ALTER TABLE paypal_clicks ADD COLUMN IF NOT EXISTS image_links TEXT;
+    ALTER TABLE paypal_clicks ADD COLUMN IF NOT EXISTS notes TEXT;
     CREATE TABLE IF NOT EXISTS purchases (
       id TEXT PRIMARY KEY,
       lead_id TEXT REFERENCES leads(id),
@@ -307,12 +313,47 @@ function sendResendEmail(apiKey, from, to, subject, html, replyTo) {
     }, (res) => {
       let body = '';
       res.on('data', c => body += c);
-      res.on('end', () => resolve({ status: res.statusCode, body }));
+      res.on('end', () => {
+        // Resend answers 4xx for a bad key or an unverified sending domain.
+        // Without this check those failures look like successful sends.
+        if (res.statusCode >= 200 && res.statusCode < 300) resolve({ status: res.statusCode, body });
+        else reject(new Error('Resend ' + res.statusCode + ': ' + body.slice(0, 300)));
+      });
     });
     req.on('error', reject);
+    req.setTimeout(8000, () => req.destroy(new Error('Resend timed out')));
     req.write(data);
     req.end();
   });
+}
+
+// Every purchase and every inquiry goes to both of these, from every form.
+const TEAM_EMAILS = ['cl@digiwaxx.com', 'kawani@digiwaxx.com'];
+
+function escHtml(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// rows: [[label, plain text value], ...]. Values are escaped here; empty ones
+// are dropped. The record is always saved first, so this never throws.
+async function notifyTeam({ subject, heading, rows, note, replyTo }) {
+  try {
+    const conf = await getSettings(['resend_api_key', 'email_from']);
+    if (!conf.resend_api_key) {
+      console.error('Team notification not sent, Resend API key is not set: ' + heading);
+      return;
+    }
+    const html = `<div style="font-family:sans-serif;max-width:600px;"><h2 style="color:#111;">${escHtml(heading)}</h2>` +
+      `<table style="font-size:14px;border-collapse:collapse;">` +
+      rows.filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#888;white-space:nowrap;vertical-align:top;">${escHtml(k)}</td><td style="padding:6px 0;color:#111;">${escHtml(String(v).slice(0, 2000))}</td></tr>`).join('') +
+      `</table><p style="font-size:13px;color:#888;">${escHtml(note)}</p></div>`;
+    const from = conf.email_from || 'Digiwaxx <noreply@digiwaxx.com>';
+    const cleanSubject = subject.replace(/[\r\n]+/g, ' ').slice(0, 200);
+    const validReply = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(replyTo || '') ? replyTo : undefined;
+    await Promise.all(TEAM_EMAILS.map(to =>
+      sendResendEmail(conf.resend_api_key, from, to, cleanSubject, html, validReply)
+        .catch(e => console.error('Team notification failed for ' + to + ':', e.message))));
+  } catch (e) { console.error('Failed to send team notification:', e); }
 }
 
 function getPaypalToken(clientId, clientSecret, mode) {
@@ -455,6 +496,13 @@ module.exports = async (req, res) => {
           );
         }
       } catch (e) { console.error('Failed to queue emails:', e); }
+      await notifyTeam({
+        subject: 'New record inquiry: ' + artist_name + ' - ' + song_title,
+        heading: 'New Record Inquiry',
+        rows: [['Artist', artist_name], ['Song', song_title], ['Record link', record_link], ['Email', email], ['Package', selected_tier]],
+        note: 'Sent from the homepage form. Reply goes straight to the artist. Also listed in the admin under Leads.',
+        replyTo: email
+      });
       return json(res, { ok: true, lead_id: id });
     }
 
@@ -478,16 +526,13 @@ module.exports = async (req, res) => {
         [uuid(), String(company).slice(0, 500), String(name).slice(0, 500), String(email).slice(0, 500), ...values]
       );
 
-      // Notify the right desk. Partnerships route to CL, artist support to
-      // Will, everything else (campaigns, media kits, releases, in every
-      // language) to Kay. Lead is saved already, so failures are non-fatal.
+      // CL and Kay get every inquiry; artist support also goes to Will.
+      // Lead is saved already, so failures are non-fatal.
       try {
         const conf = await getSettings(['resend_api_key', 'email_from']);
         if (conf.resend_api_key) {
           const intent = String(body.intent || '');
-          const recipients = /partner|distribu/i.test(intent) ? ['cl@digiwaxx.com', 'kawani@digiwaxx.com']
-            : /artist support/i.test(intent) ? ['will@digiwaxx.com', 'kawani@digiwaxx.com']
-            : ['kawani@digiwaxx.com'];
+          const recipients = /artist support/i.test(intent) ? [...TEAM_EMAILS, 'will@digiwaxx.com'] : TEAM_EMAILS;
           const escHtml = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
           const row = (k, v) => v ? `<tr><td style="padding:6px 12px 6px 0;color:#888;white-space:nowrap;vertical-align:top;">${k}</td><td style="padding:6px 0;color:#111;">${v}</td></tr>` : '';
           const html = `<div style="font-family:sans-serif;max-width:600px;">` +
@@ -523,15 +568,29 @@ module.exports = async (req, res) => {
     }
 
     if (url === '/api/paypal-click' && req.method === 'POST') {
-      const { tier, price, lead_id, contact_email, contact_phone } = body;
+      const { tier, price, lead_id } = body;
       if (!tier || !price) return json(res, { error: 'Tier and price are required' }, 400);
       const id = uuid();
       const ip = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
       const ua = req.headers['user-agent'];
+      const fields = ['contact_name', 'contact_email', 'contact_phone', 'artist_name', 'song_title', 'music_link', 'image_links', 'notes'];
+      const o = Object.fromEntries(fields.map(f => [f, body[f] ? String(body[f]).slice(0, 2000) : null]));
       await pool.query(
-        'INSERT INTO paypal_clicks (id, tier, price, lead_id, contact_email, contact_phone, ip_address, user_agent) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)',
-        [id, tier, price, lead_id || null, contact_email || null, contact_phone || null, ip, ua]
+        `INSERT INTO paypal_clicks (id, tier, price, lead_id, ip_address, user_agent, ${fields.join(', ')})
+         VALUES ($1, $2, $3, $4, $5, $6, ${fields.map((_, i) => `$${i + 7}`).join(', ')})`,
+        [id, tier, price, lead_id || null, ip, ua, ...fields.map(f => o[f])]
       );
+      // PayPal.me never reports back to this site, so this is the one moment
+      // the buyer's details and their order are known together.
+      const product = tier === 'artist_boost' ? 'Artist Boost Strategy Session' : String(tier).toUpperCase() + ' package';
+      await notifyTeam({
+        subject: 'New order: ' + product + ' $' + price + ' - ' + (o.artist_name || o.contact_name || o.contact_email || 'no name'),
+        heading: 'New Order, Payment Not Confirmed Yet',
+        rows: [['Order', product], ['Price', '$' + price], ['Name', o.contact_name], ['Email', o.contact_email], ['Phone', o.contact_phone],
+          ['Artist', o.artist_name], ['Song', o.song_title], ['Music link', o.music_link], ['Image links', o.image_links], ['Notes', o.notes]],
+        note: 'The buyer filled in the order form and was sent to PayPal. This is not proof of payment: match it to the PayPal receipt. Also listed in the admin under Checkouts.',
+        replyTo: o.contact_email
+      });
       return json(res, { ok: true, click_id: id });
     }
 
@@ -600,6 +659,13 @@ module.exports = async (req, res) => {
         'INSERT INTO purchases (id, lead_id, tier, price, paypal_transaction_id, payer_email, status) VALUES ($1, $2, $3, $4, $5, $6, $7)',
         [id, lead_id || null, tier, price, paypal_transaction_id || null, payer_email || null, status || 'pending']
       );
+      await notifyTeam({
+        subject: 'Purchase reported: ' + tier + ' $' + price,
+        heading: 'Purchase Reported',
+        rows: [['Package', tier], ['Price', '$' + price], ['Payer email', payer_email], ['PayPal transaction', paypal_transaction_id], ['Status', status || 'pending']],
+        note: 'Reported by the website, not confirmed by PayPal. Check the PayPal account before starting work.',
+        replyTo: payer_email
+      });
       return json(res, { ok: true, purchase_id: id });
     }
 
