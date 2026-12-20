@@ -729,6 +729,10 @@
                                 <th>Price</th>
                                 <th>Email</th>
                                 <th>Phone</th>
+                                <th>Name</th>
+                                <th>Artist / Song</th>
+                                <th>Links</th>
+                                <th>Notes</th>
                             </tr>
                         </thead>
                         <tbody id="checkoutsBody"></tbody>
@@ -1612,17 +1616,25 @@
                 const tbody = document.getElementById('checkoutsBody');
 
                 if (!data.clicks || data.clicks.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="5" class="empty-state">No checkouts recorded yet.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="9" class="empty-state">No checkouts recorded yet.</td></tr>';
                     return;
                 }
 
+                // Buyers type these values, so every one is escaped, quotes included.
+                const safe = v => esc(v).replace(/"/g, '&quot;');
+                const links = v => String(v || '').split(/\s+/).filter(u => /^https?:\/\//i.test(u))
+                    .map(u => `<a href="${safe(u)}" target="_blank" rel="noopener noreferrer" style="color:#ffd700;">${safe(u.slice(0, 40))}</a>`).join('<br>');
                 tbody.innerHTML = data.clicks.map(c => `
                     <tr>
-                        <td>${new Date(c.clicked_at + 'Z').toLocaleString()}</td>
-                        <td><span class="badge badge-${c.tier}">${c.tier}</span></td>
-                        <td>$${c.price}</td>
-                        <td>${c.contact_email ? `<a href="mailto:${c.contact_email}" style="color:#ffd700;">${c.contact_email}</a>` : '—'}</td>
-                        <td>${c.contact_phone ? `<a href="tel:${c.contact_phone}" style="color:#ffd700;">${c.contact_phone}</a>` : '—'}</td>
+                        <td>${new Date(c.clicked_at).toLocaleString()}</td>
+                        <td><span class="badge badge-${safe(c.tier)}">${safe(c.tier)}</span></td>
+                        <td>$${Number(c.price)}</td>
+                        <td>${c.contact_email ? `<a href="mailto:${safe(c.contact_email)}" style="color:#ffd700;">${safe(c.contact_email)}</a>` : '—'}</td>
+                        <td>${c.contact_phone ? `<a href="tel:${safe(c.contact_phone)}" style="color:#ffd700;">${safe(c.contact_phone)}</a>` : '—'}</td>
+                        <td>${safe(c.contact_name) || '—'}</td>
+                        <td>${[c.artist_name, c.song_title].filter(Boolean).map(safe).join(' / ') || '—'}</td>
+                        <td>${[links(c.music_link), links(c.image_links)].filter(Boolean).join('<br>') || '—'}</td>
+                        <td>${safe(c.notes) || '—'}</td>
                     </tr>
                 `).join('');
             } catch (e) {

@@ -1667,6 +1667,24 @@
             max-width: 420px; margin: 0 auto 1rem;
         }
         .fnl-field-error.show { display: block; }
+        /* The shared box glow sticks out sideways and made this popup scroll sideways */
+        #funnelOverlay .funnel-box::after { display: none; }
+        .fnl-group { border: 0; padding: 0; margin: 0 0 0.6rem; min-width: 0; }
+        .fnl-group legend {
+            font-family: var(--font-head); font-weight: 800; font-size: 1.1rem; letter-spacing: 1px;
+            text-transform: uppercase; padding: 0; margin-bottom: 0.8rem;
+        }
+        .fnl-input:focus-visible { outline: 2px solid var(--accent-yellow); outline-offset: 2px; }
+        textarea.fnl-input { resize: vertical; min-height: 5.5rem; }
+        .fnl-help { font-size: 0.85rem; line-height: 1.4; margin: -0.15rem 0 0.45rem; }
+        .fnl-optional { font-weight: 400; letter-spacing: 0; text-transform: none; }
+        .fnl-input-error { font-size: 0.9rem; font-weight: 700; margin: -0.7rem 0 1rem; }
+        #funnelOverlay .fnl-group legend { color: #1a0a18; }
+        #funnelOverlay .fnl-help, #funnelOverlay .fnl-optional { color: #5c5561; }
+        #funnelOverlay .fnl-input-error { color: #b3261e; }
+        #funnelOverlay .fnl-group .fnl-input { border-color: #767676; }
+        #funnelOverlay .fnl-group .fnl-input[aria-invalid="true"] { border-color: #b3261e; }
+        #funnelOverlay .fnl-group .fnl-input:focus-visible { outline-color: #a82e5e; border-color: #a82e5e; }
 
         /* Light funnel modal - readable on mobile */
         #funnelOverlay .funnel-box { background: #ffffff; border-color: rgba(0,0,0,0.12); }
@@ -2351,19 +2369,42 @@
                 <button class="fnl-decline" id="fnlUpsellDecline">No thanks, keep my current package</button>
             </div>
 
-            <!-- CONTACT DETAILS -->
+            <!-- ORDER DETAILS: everything the team needs to start, before payment -->
             <div class="funnel-pane" id="fnlContact">
-                <h2>Where Should We Reach You?</h2>
-                <p class="fnl-desc">We need your email and phone number to confirm your payment, collect your record, and keep you posted while the campaign runs.</p>
-                <div class="fnl-fields">
-                    <label class="fnl-label" for="fnlEmail">Email Address <span class="fnl-req">*</span></label>
-                    <input class="fnl-input" type="email" id="fnlEmail" placeholder="you@email.com" autocomplete="email" inputmode="email" required>
-                    <label class="fnl-label" for="fnlPhone">Phone Number <span class="fnl-req">*</span></label>
-                    <input class="fnl-input" type="tel" id="fnlPhone" placeholder="(555) 555-5555" autocomplete="tel" inputmode="tel" required>
-                </div>
-                <p class="fnl-field-error" id="fnlContactError"></p>
-                <button class="fnl-accept" id="fnlContactContinue">Continue to Checkout &rarr;</button>
-                <button class="fnl-decline" id="fnlContactBack">Go back</button>
+                <h2 id="fnlDetailsHeading" tabindex="-1">Your Details</h2>
+                <p class="fnl-desc" id="fnlDetailsDesc"></p>
+                <form id="fnlForm" action="/api/paypal-click" method="POST" aria-labelledby="fnlDetailsHeading" novalidate>
+                    <div class="fnl-fields">
+                        <fieldset class="fnl-group">
+                            <legend>How we reach you</legend>
+                            <label class="fnl-label" for="fnlName">Your Name <span class="fnl-req">*</span></label>
+                            <input class="fnl-input" type="text" id="fnlName" name="contact_name" autocomplete="name" enterkeyhint="next" maxlength="200" required>
+                            <label class="fnl-label" for="fnlEmail">Email Address <span class="fnl-req">*</span></label>
+                            <input class="fnl-input" type="email" id="fnlEmail" name="contact_email" placeholder="you@email.com" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="200" required>
+                            <label class="fnl-label" for="fnlPhone">Phone Number <span class="fnl-req">*</span></label>
+                            <input class="fnl-input" type="tel" id="fnlPhone" name="contact_phone" placeholder="(555) 555-5555" autocomplete="tel" inputmode="tel" enterkeyhint="next" maxlength="50" required>
+                        </fieldset>
+                        <fieldset class="fnl-group">
+                            <legend>Your music</legend>
+                            <label class="fnl-label" for="fnlArtist">Artist Name <span data-fnl-mark></span></label>
+                            <input class="fnl-input" type="text" id="fnlArtist" name="artist_name" enterkeyhint="next" maxlength="200" data-fnl-music>
+                            <label class="fnl-label" for="fnlSong">Song Title <span data-fnl-mark></span></label>
+                            <input class="fnl-input" type="text" id="fnlSong" name="song_title" enterkeyhint="next" maxlength="200" data-fnl-music>
+                            <label class="fnl-label" for="fnlMusic">Link to Your Music <span data-fnl-mark></span></label>
+                            <p class="fnl-help" id="fnlMusicHelp">Google Drive, Dropbox, SoundCloud or Spotify. Make sure anyone with the link can open it.</p>
+                            <input class="fnl-input" type="url" id="fnlMusic" name="music_link" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="1000" aria-describedby="fnlMusicHelp" data-fnl-music data-fnl-url>
+                            <label class="fnl-label" for="fnlImages">Links to Your Images <span class="fnl-optional">optional</span></label>
+                            <p class="fnl-help" id="fnlImagesHelp">Cover art, photos or logo. One link per line.</p>
+                            <textarea class="fnl-input" id="fnlImages" name="image_links" rows="3" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="2000" aria-describedby="fnlImagesHelp"></textarea>
+                            <label class="fnl-label" for="fnlNotes">Anything Else We Should Know <span class="fnl-optional">optional</span></label>
+                            <p class="fnl-help" id="fnlNotesHelp">Release date, social pages, clean or dirty version, special requests.</p>
+                            <textarea class="fnl-input" id="fnlNotes" name="notes" rows="3" maxlength="2000" aria-describedby="fnlNotesHelp"></textarea>
+                        </fieldset>
+                    </div>
+                    <p class="fnl-field-error" id="fnlContactError" role="alert"></p>
+                    <button type="submit" class="fnl-accept" id="fnlContactContinue">Continue to Payment &rarr;</button>
+                    <button type="button" class="fnl-decline" id="fnlContactBack">Go back</button>
+                </form>
             </div>
 
             <!-- ORDER SUMMARY -->
@@ -2371,9 +2412,11 @@
                 <h2>Your Order</h2>
                 <div id="fnlOrderLines"></div>
                 <div class="fnl-total"><span class="label">Total</span><span class="amount" id="fnlOrderTotal"></span></div>
-                <button class="fnl-accept" id="fnlPayBtn"></button>
+                <p class="fnl-field-error" id="fnlPayError" role="alert"></p>
+                <button type="button" class="fnl-accept" id="fnlPayBtn"></button>
                 <p class="fnl-secure">&#128274; Secure PayPal checkout</p>
-                <button class="fnl-decline" id="fnlAbandon">I'm not ready to order</button>
+                <button type="button" class="fnl-decline" id="fnlEditDetails">Edit my details</button>
+                <button type="button" class="fnl-decline" id="fnlAbandon">I'm not ready to order</button>
             </div>
 
         </div>
@@ -2647,7 +2690,7 @@
             name: 'Artist Boost Strategy Session (30-Min Zoom)',
             price: 50
         };
-        const fnlState = { tier: null, upgraded: false, sessionOnly: false, email: '', phone: '' };
+        const fnlState = { tier: null, upgraded: false, sessionOnly: false, saveFailed: false };
         const fnl = id => document.getElementById(id);
         const fnlMoney = n => '$' + n;
 
@@ -2667,14 +2710,14 @@
         function fnlShowPane(id) {
             document.querySelectorAll('.funnel-pane').forEach(p => p.classList.remove('active'));
             fnl(id).classList.add('active');
-            document.querySelector('.funnel-box').scrollTop = 0;
+            document.querySelector('#funnelOverlay .funnel-box').scrollTop = 0;
         }
         function fnlReset() {
             fnlState.tier = null;
             fnlState.upgraded = false;
             fnlState.sessionOnly = false;
-            fnlState.email = '';
-            fnlState.phone = '';
+            fnlState.saveFailed = false;
+            fnl('fnlForm').reset();
         }
         function openFunnel(tierKey) {
             fnlReset();
@@ -2704,41 +2747,81 @@
             fnlShowPane('fnlUpsell');
         }
 
-        // Email + phone are captured here, at the point of purchase, so every
-        // buyer is reachable even if they never fill in the homepage form.
+        // Everything the team needs is captured here, before payment, so every
+        // buyer is reachable and their record is in hand when the money lands.
+        // Answers stay in the form while the buyer moves between steps.
+        const fnlInputs = () => Array.from(fnl('fnlForm').elements).filter(el => el.name);
+
         function fnlEnterContact() {
-            fnl('fnlEmail').value = fnlState.email;
-            fnl('fnlPhone').value = fnlState.phone;
-            fnlClearContactError();
+            const needMusic = !fnlState.sessionOnly;
+            fnl('fnlDetailsDesc').textContent = needMusic
+                ? 'Send us your record now and we can start as soon as your payment lands.'
+                : 'Tell us who you are so we can book your session. Add your music if you have it ready.';
+            document.querySelectorAll('[data-fnl-music]').forEach(el => { el.required = needMusic; });
+            document.querySelectorAll('[data-fnl-mark]').forEach(el => {
+                el.className = needMusic ? 'fnl-req' : 'fnl-optional';
+                el.textContent = needMusic ? '*' : 'optional';
+            });
+            fnlInputs().forEach(el => fnlSetError(el, ''));
+            fnl('fnlContactError').classList.remove('show');
             fnl('fnlContactBack').style.display =
                 (!fnlState.sessionOnly && FNL_NEXT[fnlState.tier]) ? '' : 'none';
             fnlShowPane('fnlContact');
+            fnl('fnlDetailsHeading').focus();
         }
-        function fnlClearContactError() {
-            fnl('fnlContactError').classList.remove('show');
-            fnl('fnlEmail').classList.remove('invalid');
-            fnl('fnlPhone').classList.remove('invalid');
-        }
-        function fnlContactFail(msg, field) {
-            const box = fnl('fnlContactError');
-            box.textContent = msg;
-            box.classList.add('show');
-            if (field) { fnl(field).classList.add('invalid'); fnl(field).focus(); }
-        }
-        function fnlSubmitContact() {
-            const email = fnl('fnlEmail').value.trim();
-            const phone = fnl('fnlPhone').value.trim();
-            fnlClearContactError();
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                return fnlContactFail('Please enter a valid email address.', 'fnlEmail');
+
+        function fnlSetError(el, msg) {
+            const id = el.id + 'Error';
+            let box = fnl(id);
+            const help = (el.getAttribute('aria-describedby') || '').split(' ').filter(x => x && x !== id);
+            if (msg) {
+                if (!box) {
+                    box = document.createElement('p');
+                    box.id = id;
+                    box.className = 'fnl-input-error';
+                    el.after(box);
+                }
+                box.textContent = msg;
+                help.push(id);
+                el.setAttribute('aria-invalid', 'true');
+            } else {
+                if (box) box.remove();
+                el.removeAttribute('aria-invalid');
             }
+            if (help.length) el.setAttribute('aria-describedby', help.join(' '));
+            else el.removeAttribute('aria-describedby');
+        }
+
+        // People paste "soundcloud.com/me/song" without the https part.
+        function fnlFixUrl(el) {
+            const v = el.value.trim();
+            el.value = v && !/^[a-z][a-z0-9+.-]*:/i.test(v) ? 'https://' + v : v;
+        }
+
+        function fnlProblem(el) {
+            const v = el.value.trim();
+            if (el.required && !v) {
+                return {
+                    fnlName: 'Enter your name.', fnlEmail: 'Enter your email address.', fnlPhone: 'Enter your phone number.',
+                    fnlArtist: 'Enter the artist name.', fnlSong: 'Enter the song title.', fnlMusic: 'Paste a link to your music.'
+                }[el.id];
+            }
+            if (el.id === 'fnlEmail' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Enter a full email address, like you@email.com.';
             // 7+ digits covers US and international numbers without being strict
             // about punctuation, spacing, or country code.
-            if ((phone.match(/\d/g) || []).length < 7) {
-                return fnlContactFail('Please enter a valid phone number.', 'fnlPhone');
-            }
-            fnlState.email = email;
-            fnlState.phone = phone;
+            if (el.id === 'fnlPhone' && (v.match(/\d/g) || []).length < 7) return 'Enter a full phone number with area code.';
+            if ('fnlUrl' in el.dataset && v && !/^(https?:\/\/)?[^\s./:]+\.\S+$/i.test(v)) return 'Paste the full link, like https://soundcloud.com/you/song.';
+            return '';
+        }
+
+        function fnlSubmitContact(e) {
+            e.preventDefault();
+            document.querySelectorAll('[data-fnl-url]').forEach(fnlFixUrl);
+            const bad = fnlInputs().filter(el => { const msg = fnlProblem(el); fnlSetError(el, msg); return msg; });
+            const box = fnl('fnlContactError');
+            box.textContent = bad.length ? (bad.length === 1 ? 'One field needs fixing above.' : bad.length + ' fields need fixing above.') : '';
+            box.classList.toggle('show', bad.length > 0);
+            if (bad.length) return bad[0].focus();
             fnlEnterSummary();
         }
 
@@ -2762,27 +2845,50 @@
             `).join('');
             fnl('fnlOrderTotal').textContent = fnlMoney(total);
             fnl('fnlPayBtn').textContent = `Pay ${fnlMoney(total)} with PayPal \u2192`;
+            fnl('fnlPayError').classList.remove('show');
+            fnl('fnlPayBtn').disabled = false;
             fnlShowPane('fnlSummary');
         }
 
-        function fnlCheckout() {
+        async function fnlCheckout() {
             const items = fnlOrderItems();
             const total = items.reduce((sum, i) => sum + i.price, 0);
             const tierKey = fnlState.sessionOnly ? 'artist_boost' : fnlCurrentTierKey();
+            const payBtn = fnl('fnlPayBtn');
+            const payText = payBtn.textContent;
 
-            // Track the click (keepalive so it survives the navigation below)
-            fetch('/api/paypal-click', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    tier: tierKey,
-                    price: total,
-                    lead_id: currentLeadId,
-                    contact_email: fnlState.email,
-                    contact_phone: fnlState.phone
-                }),
-                keepalive: true
-            }).catch(() => {});
+            payBtn.disabled = true;
+            payBtn.textContent = 'Saving your order...';
+            const order = { tier: tierKey, price: total, lead_id: currentLeadId };
+            fnlInputs().forEach(el => { order[el.name] = el.value.trim(); });
+
+            // Wait for the order to be saved before leaving for PayPal, so a paid
+            // buyer's music and contact details are never lost. keepalive lets a
+            // slow save finish after the page has moved on.
+            let saved = false;
+            try {
+                const res = await Promise.race([
+                    fetch('/api/paypal-click', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(order),
+                        keepalive: true
+                    }),
+                    new Promise(resolve => setTimeout(() => resolve({ ok: true }), 12000))
+                ]);
+                saved = res.ok;
+            } catch {}
+
+            // Ask them to retry once; a second failure must not block the sale.
+            if (!saved && !fnlState.saveFailed) {
+                fnlState.saveFailed = true;
+                const box = fnl('fnlPayError');
+                box.textContent = 'We could not save your details. Check your connection and try again.';
+                box.classList.add('show');
+                payBtn.disabled = false;
+                payBtn.textContent = payText;
+                return;
+            }
 
             // FB Pixel: InitiateCheckout
             if (window._fbPixelLoaded) fbq('track', 'InitiateCheckout', { value: total, currency: 'USD', content_name: tierKey });
@@ -2796,10 +2902,12 @@
 
         fnl('fnlUpsellAccept').onclick = () => { fnlState.upgraded = true; fnlEnterContact(); };
         fnl('fnlUpsellDecline').onclick = () => { fnlState.upgraded = false; fnlEnterContact(); };
-        fnl('fnlContactContinue').onclick = () => fnlSubmitContact();
+        fnl('fnlForm').addEventListener('submit', fnlSubmitContact);
+        fnl('fnlForm').addEventListener('input', e => {
+            if (e.target.getAttribute('aria-invalid') && !fnlProblem(e.target)) fnlSetError(e.target, '');
+        });
+        fnl('fnlEditDetails').onclick = () => fnlEnterContact();
         fnl('fnlContactBack').onclick = () => fnlEnterUpsell();
-        fnl('fnlPhone').addEventListener('keydown', e => { if (e.key === 'Enter') fnlSubmitContact(); });
-        fnl('fnlEmail').addEventListener('keydown', e => { if (e.key === 'Enter') fnl('fnlPhone').focus(); });
         fnl('fnlPayBtn').onclick = () => fnlCheckout();
         fnl('fnlAbandon').onclick = () => closeFunnel();
         fnl('funnelOverlay').addEventListener('click', e => {
