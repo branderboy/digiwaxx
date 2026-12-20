@@ -69,11 +69,9 @@ const FOOTER = `<footer class="cfooter">
     </div>
     <div class="cfooter-cols">
       <div class="cfooter-col"><h4><a href="/promote">Promotion Services</a></h4>
-        <a href="/promote/promote-my-single">Promote My Single</a>
+        <a href="/promote/promote-my-music">Promote My Music</a>
         <a href="/promote/music-promotion-service">Music Promotion Service</a>
         <a href="/promote/independent-music-promotion">Independent Music Promotion</a>
-        <a href="/promote/promote-my-album">Promote My Album</a>
-        <a href="/promote/promote-my-ep">Promote My EP</a>
         <a class="cfooter-more" href="/promote">View all 10 &rarr;</a></div>
       <div class="cfooter-col"><h4><a href="/labels">Global Campaigns</a></h4>
         <a href="/labels">International Labels</a>
@@ -1604,7 +1602,7 @@ const GUIDES = [
     related: [
       { href: '/guides/how-to-get-radio-play', cat: 'Guides', t: 'How to Get Radio Play' },
       { href: '/guides/dj-data-spins-crates-charts', cat: 'Blog', t: 'DJ Data: Spins, Crates and Charts' },
-      { href: '/promote/promote-my-single', cat: 'Services', t: 'Promote My Single' },
+      { href: '/promote/promote-my-music', cat: 'Services', t: 'Promote My Music' },
     ],
     cta: { kicker: 'Ready?', h2: 'Get in front of mixshow DJs.', sub: 'Clean versions, right formats, the DJs who bridge the club and the air. Serviced through the Digiwaxx network.', href: '/#pricing', btn: 'Promote My Record' },
   },

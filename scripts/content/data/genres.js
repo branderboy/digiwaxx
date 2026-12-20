@@ -9,7 +9,7 @@ const GENRE_PAGES = [
     scene: `<p>The circuit: club residencies and party DJs create first reaction; mixshow jocks broadcast it; peer DJ networks copy what works across regions; Shazam and streaming spike in reacting metros; playlists and rotation formalize it. Regional scenes — Atlanta, Houston, Chicago, New York, LA, the DMV — each run their own version of this ladder, which is why genre × city targeting works.</p>`,
     needs: 'Clean, dirty, and instrumental versions are non-negotiable — mixshows cannot touch explicit-only files, and instrumentals feed the freestyles and edits that extend a rap record’s life.',
     cities: ['music-promotion-atlanta', 'music-promotion-chicago', 'music-promotion-houston'],
-    related: ['how-to-promote-a-rap-song', 'promote-my-single', 'music-promotion-atlanta', 'does-dj-promotion-still-work'],
+    related: ['how-to-promote-a-rap-song', 'music-promotion-service', 'music-promotion-atlanta', 'does-dj-promotion-still-work'],
     faq: [
       { q: 'Do rap records still need DJs in the streaming era?', a: 'More than ever — most "viral" rap moments start as room reactions that platforms then amplify. DJs remain the fastest honest test and the strongest early proof.' },
       { q: 'What cities matter most for breaking hip hop?', a: 'Atlanta, Houston, Chicago, New York, LA, Miami, and the DMV each break records regionally — but the practical answer is: the city where YOUR record reacts. Service wide, then concentrate where the data points.' },
@@ -23,7 +23,7 @@ const GENRE_PAGES = [
     scene: `<p>The R&B circuit is distinct from the rap circuit even when the venues overlap: early-evening and grown-and-sexy sets, steppers culture in the Midwest, day parties everywhere, and radio's quiet storm tradition — programmed hours where a new R&B record can actually get fair rotation. Mood and era playlists (both editorial and independent) pull steady streams long after release.</p>`,
     needs: 'R&B DJs prize records that hold a vibe: accurate tempo tags, a clean version for radio and early hours, and alternates (acoustic, slowed) that give DJs and playlists more surfaces.',
     cities: ['music-promotion-atlanta', 'music-promotion-washington-dc'],
-    related: ['music-promotion-atlanta', 'music-promotion-washington-dc', 'promote-my-single', 'get-playlist-placement'],
+    related: ['music-promotion-atlanta', 'music-promotion-washington-dc', 'music-promotion-service', 'get-playlist-placement'],
     faq: [
       { q: 'Is R&B harder to promote than rap?', a: 'Different, not harder: fewer explosive viral moments, stronger retention. R&B wins on save rates, repeat listens, and catalog streaming — the exact signals algorithms reward long-term.' },
       { q: 'Does R&B still get radio play?', a: 'Yes — urban AC and quiet-storm programming remain real lanes, and they are reachable the same way: clean versions, proper packaging, mixshow and specialty-show entry points.' },
@@ -79,7 +79,7 @@ const GENRE_PAGES = [
     scene: `<p>The circuit concentrates where the communities are: Miami (the industry capital and Caribbean gateway), Houston and Dallas and the Southwest for regional mexican, New York for tropical and urbano, LA for everything. Open-format DJs now treat reggaeton as core repertoire, which means a Latin record with club energy competes in general-market rooms too — double the surface area of most genres.</p>`,
     needs: 'Lane-correct packaging: right subgenre tags so DJs file it correctly, clean edits for radio, and mixable structure. Bilingual or Spanglish records should be tagged for both markets they serve.',
     cities: ['music-promotion-miami', 'music-promotion-houston'],
-    related: ['music-promotion-miami', 'music-promotion-houston', 'promote-my-single', 'get-club-plays'],
+    related: ['music-promotion-miami', 'music-promotion-houston', 'music-promotion-service', 'get-club-plays'],
     faq: [
       { q: 'Does Latin music need Spanish-language radio to break?', a: 'It is a powerful lane but no longer the only one — streaming, club DJs, and short-form content break urbano records constantly. Radio formalizes what the circuit starts, same as every genre.' },
       { q: 'Which US cities matter most for Latin music?', a: 'Miami is the industry hub; Houston, Dallas, LA, and the Southwest drive regional mexican; New York anchors tropical and urbano. As always: service wide, then feed the market that reacts.' },
@@ -93,7 +93,7 @@ const GENRE_PAGES = [
     scene: `<p>The lanes: gospel and inspirational radio (broadcast, online, and syndicated shows) remains the genre's backbone with real chart reporting; gospel DJs run Sunday shows, brunches, and events; the church network — choirs, conferences, workshops — is the genre's touring circuit; and streaming has opened crossover lanes where gospel-rooted records reach inspirational and even mainstream playlists.</p>`,
     needs: 'Radio-ready packaging is the price of entry: broadcast-clean by definition, correct metadata for chart tracking, and a one-sheet with your story — gospel programmers care who the artist is, not just how the record sounds.',
     cities: ['music-promotion-atlanta', 'music-promotion-chicago'],
-    related: ['how-to-get-radio-play', 'get-radio-spins', 'music-promotion-atlanta', 'promote-my-single'],
+    related: ['how-to-get-radio-play', 'get-radio-spins', 'music-promotion-atlanta', 'music-promotion-service'],
     faq: [
       { q: 'Is gospel radio still influential?', a: 'Among the most influential format-audience relationships left in radio — gospel announcers carry personal trust built over decades, and their support moves records, tours, and careers.' },
       { q: 'Can gospel artists use club-style DJ promotion?', a: 'Adapted, yes: gospel DJs, Sunday brunch and day events, and holy hip hop rooms all program new records — the pool model works wherever DJs program for audiences, and gospel has its own DJ culture.' },
@@ -117,7 +117,7 @@ module.exports = GENRE_PAGES.map((g) => ({
     { h2: `What ${g.name} DJs Need From You`, html: `<p>${g.needs}</p><p>Packaging is the gate: a properly serviced record — right versions, right tags, professional master — is the difference between a DJ who can work your song this weekend and one who closes the file.</p>` },
     {
       h2: 'The Campaign',
-      html: `<p>One submission through Digiwaxx services your record to ${'30,000+'} working DJs — including the ${g.name.toLowerCase()} specialists in every major market — with Digiwaxx Radio and DJ Call features on top. Then the play is universal: watch where it reacts, concentrate content and pitches on that market, and convert reaction into bookings and rotation. Start with the <a href="/campaigns/60-day-release-plan">60-Day Release Plan</a> or go straight to <a href="/promote/promote-my-single">a single campaign</a>.</p>`,
+      html: `<p>One submission through Digiwaxx services your record to ${'30,000+'} working DJs — including the ${g.name.toLowerCase()} specialists in every major market — with Digiwaxx Radio and DJ Call features on top. Then the play is universal: watch where it reacts, concentrate content and pitches on that market, and convert reaction into bookings and rotation. Start with the <a href="/campaigns/60-day-release-plan">60-Day Release Plan</a> or go straight to <a href="/promote/promote-my-music#single">a single campaign</a>.</p>`,
     },
   ],
   faq: g.faq,

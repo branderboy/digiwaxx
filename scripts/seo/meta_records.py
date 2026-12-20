@@ -103,13 +103,6 @@ RECORDS = {
         "DJ servicing, playlists, radio and PR, plus the spending order that really works.",
         "43 impressions, position 7.14, 0 clicks",
     ),
-    "promote/promote-my-single.html": (
-        "How do I promote my single?",
-        "Promote My Single: Get Your Song to 30,000+ DJs",
-        "Put your single in front of 30,000+ DJs before and during release week, with "
-        "Digiwaxx Radio and the DJ Call feature on top. One payment and no contract.",
-        "39 impressions, position 9.56, 0 clicks",
-    ),
     "university.html": (
         "Where can I learn how to promote my music?",
         "Digiwaxx University: Free Music Promotion Guides",

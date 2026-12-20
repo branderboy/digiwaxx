@@ -219,7 +219,7 @@ module.exports = [
       { q: 'Do I need a certain number of streams or followers to qualify?', a: 'No. DJs evaluate the record, not your metrics — which is precisely why the DJ channel is the fairest arena an unknown artist can compete in.' },
       { q: 'Does Digiwaxx take any rights or royalties?', a: 'No — campaigns are a one-time promotion fee. Masters, publishing, and royalties stay entirely yours.' },
     ],
-    related: ['independent-music-promotion', 'what-happens-after-you-submit-music', 'how-much-does-music-promotion-cost', 'promote-my-single'],
+    related: ['independent-music-promotion', 'what-happens-after-you-submit-music', 'how-much-does-music-promotion-cost', 'music-promotion-service'],
   },
   {
     slug: 'will-promotion-increase-streams',

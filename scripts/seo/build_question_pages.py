@@ -74,7 +74,7 @@ PAGES = [
 <li><strong>Coverage and reporting:</strong> Elite adds a Performance Snapshot Report and an official Digiwaxx.com artist write-up</li>
 </ul>"""),
             ("How to Check for Yourself", """<p>You do not have to take a page's word for it. Submit a record through the form on the <a href="/#pricing">home page</a> and the team reviews it within 72 hours. You can also reach the desk directly on the <a href="/contact">contact page</a>, or see what is being posted on Instagram at @digiwaxx.</p>"""),
-            ("Who Uses Digiwaxx Now", """<p>Independent artists use it for single, EP, album and mixtape campaigns. Managers and producers use it for their rosters. International labels and distributors use it to get releases to U.S. DJs, with markets across <a href="/africa">Africa</a>, <a href="/es/promocion-dj-estados-unidos">Latin America</a> and Asia. Start from <a href="/promote/promote-my-single">Promote My Single</a> or <a href="/labels">the label page</a>, depending on which one you are.</p>"""),
+            ("Who Uses Digiwaxx Now", """<p>Independent artists use it for single, EP, album and mixtape campaigns. Managers and producers use it for their rosters. International labels and distributors use it to get releases to U.S. DJs, with markets across <a href="/africa">Africa</a>, <a href="/es/promocion-dj-estados-unidos">Latin America</a> and Asia. Start from <a href="/promote/promote-my-music">Promote My Music</a> or <a href="/labels">the label page</a>, depending on which one you are.</p>"""),
         ],
         "faq": [
             ("Is Digiwaxx a record pool?",
@@ -143,7 +143,7 @@ PAGES = [
         "related": [("/guides/music-promotion-for-beginners", "Guides", "Music Promotion for Beginners"),
                     ("/guides/how-to-promote-a-single-after-release", "Guides", "How to Promote a Single After Release"),
                     ("/answers/how-much-does-music-promotion-cost", "Answers", "How Much Does Music Promotion Cost?"),
-                    ("/promote/promote-my-single", "Services", "Promote My Single")],
+                    ("/promote/promote-my-music", "Services", "Promote My Music")],
     },
     {
         "path": "promotion/soundcloud-promotion",

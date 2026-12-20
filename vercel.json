@@ -75,6 +75,26 @@
       "permanent": false
     },
     {
+      "source": "/promote/promote-my-single",
+      "destination": "/promote/promote-my-music",
+      "permanent": true
+    },
+    {
+      "source": "/promote/promote-my-ep",
+      "destination": "/promote/promote-my-music",
+      "permanent": true
+    },
+    {
+      "source": "/promote/promote-my-album",
+      "destination": "/promote/promote-my-music",
+      "permanent": true
+    },
+    {
+      "source": "/promote/promote-my-mixtape",
+      "destination": "/promote/promote-my-music",
+      "permanent": true
+    },
+    {
       "source": "/promotion/afrobeats-promotion-atlanta",
       "destination": "/promotion/music-promotion-atlanta",
       "permanent": true

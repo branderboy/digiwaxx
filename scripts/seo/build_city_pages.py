@@ -76,8 +76,7 @@ def published(path):
     return TODAY
 
 
-def render(key, p):
-    url = f"/promotion/music-promotion-{key}"
+def render(p, url, section=("Promotion", "/promotion")):
     path = f"{ROOT}{url}.html"
     nav, footer = lib.chrome()
     org = {"@id": f"{SITE}#organization"}
@@ -86,7 +85,7 @@ def render(key, p):
                "image": f"{SITE}/assets/share-card.png", "datePublished": published(path),
                "dateModified": TODAY, "author": org, "publisher": org}
     crumbs = lib.breadcrumb_ld([("Digiwaxx", "/"), ("University", "/university"),
-                                ("Promotion", "/promotion"), (plain(p["h1"]), url)])
+                                section, (plain(p["h1"]), url)])
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": plain(q),
          "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in p["faq"]]}
@@ -109,7 +108,7 @@ def render(key, p):
 {nav}
 <main class="cmain">
   <div class="breadcrumb">
-    <a href="/">Home</a> / <a href="/university">University</a> / <a href="/promotion">Promotion</a>
+    <a href="/">Home</a> / <a href="/university">University</a> / <a href="{section[1]}">{section[0]}</a>
   </div>
   <article>
     <h1>{p["h1"]}</h1>
@@ -196,7 +195,7 @@ def main():
     wrote = 0
     for key, p in PAGES.items():
         path = f"{ROOT}/promotion/music-promotion-{key}.html"
-        new = render(key, p)
+        new = render(p, f"/promotion/music-promotion-{key}")
         old = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
         if old and lib.prose(old) == lib.prose(new):
             continue

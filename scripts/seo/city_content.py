@@ -113,7 +113,7 @@ PAGES = {
              "Send it along with a clean version. DJs can use the explicit file in a club. Radio mixshows, "
              "college events and day parties need the clean one."),
         ],
-        "related": ["guides/how-to-get-djs-to-play-my-song", "promote/promote-my-single",
+        "related": ["guides/how-to-get-djs-to-play-my-song", "promote/promote-my-music",
                     "guides/how-to-get-radio-play", "answers/what-is-a-record-pool"],
     },
     "atlanta": {
@@ -173,7 +173,7 @@ PAGES = {
              "and bring that evidence to Atlanta."),
         ],
         "related": ["campaigns/club-record-campaign", "guides/how-to-promote-a-rap-song",
-                    "goals/get-club-plays", "promote/promote-my-single"],
+                    "goals/get-club-plays", "promote/promote-my-music"],
     },
     "houston": {
         "h1": "Music Promotion in Houston",
@@ -231,7 +231,7 @@ PAGES = {
              "serving content for the same song for two or three months before you move on."),
         ],
         "related": ["guides/how-to-promote-a-rap-song", "guides/how-songs-break-city-by-city",
-                    "promote/promote-my-mixtape", "goals/get-booked-for-shows"],
+                    "promote/promote-my-music", "goals/get-booked-for-shows"],
     },
     "chicago": {
         "h1": "Music Promotion in Chicago",
@@ -284,7 +284,7 @@ PAGES = {
              "feel points to <a href=\"/promotion/music-promotion-midwest\">Detroit</a>."),
         ],
         "related": ["guides/how-to-reach-djs", "guides/how-to-get-radio-play",
-                    "goals/get-club-plays", "promote/promote-my-single"],
+                    "goals/get-club-plays", "promote/promote-my-music"],
     },
     "miami": {
         "h1": "Music Promotion in Miami",
@@ -485,7 +485,7 @@ PAGES = {
              "expect the first few months to be slow."),
         ],
         "related": ["goals/get-booked-for-shows", "guides/how-to-get-radio-play",
-                    "guides/how-songs-break-city-by-city", "promote/promote-my-single"],
+                    "guides/how-songs-break-city-by-city", "promote/promote-my-music"],
     },
     "northeast": {
         "h1": "Music Promotion in Philadelphia, Baltimore and the Northeast",
@@ -643,6 +643,6 @@ PAGES = {
              "much more likely."),
         ],
         "related": ["guides/how-many-songs-should-i-release", "promotion/youtube-music-promotion",
-                    "promote/promote-my-mixtape", "guides/how-to-promote-a-rap-song"],
+                    "promote/promote-my-music", "guides/how-to-promote-a-rap-song"],
     },
 }

@@ -4,6 +4,7 @@
 #   ./scripts/seo/build.sh           # dry run, changes nothing
 #   ./scripts/seo/build.sh --apply   # write changes
 #
+# build_release_page writes the one page for singles, EPs, albums and mixtapes.
 # build_city_pages writes the city and regional pages and retires old ones.
 # meta_records and build_question_pages write the hand-written records and
 # the November 2026 question pages first, so fix_meta never trims them.
@@ -14,7 +15,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ARG="${1:-}"
 
-for step in build_city_pages meta_records build_question_pages sync_chrome fix_meta build_hubs rewire_links build_mesh enrich_schema build_llms build_sitemap; do
+for step in build_release_page build_city_pages meta_records build_question_pages sync_chrome fix_meta build_hubs rewire_links build_mesh enrich_schema build_llms build_sitemap; do
   echo "=== $step ==="
   python3 "$step.py" ${ARG:+"$ARG"}
 done

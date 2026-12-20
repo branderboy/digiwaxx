@@ -6,77 +6,8 @@ const OFFER = `<ul>
 <li><strong>Elite adds:</strong> an IG story post on Digiwaxx, your song featured as a Make It or Break It on the NEW MUSIC WEDNESDAYS DJ Call, a Performance Snapshot Report, plus official Digiwaxx.com artist coverage &amp; write-up — SEO-indexed, still working after the campaign</li>
 </ul>`;
 
-const releaseCampaign = (fmt) => ({
-  slug: `promote-my-${fmt.slug}`,
-  category: 'services',
-  featured: fmt.featured,
-  title: `Promote My ${fmt.name}`,
-  navLabel: `Promote My ${fmt.name}`,
-  metaTitle: `Promote My ${fmt.name}: DJ & Radio Campaign | Digiwaxx`,
-  description: `Promote your ${fmt.name.toLowerCase()} to 30,000+ DJs and Digiwaxx Radio in one campaign. One-time payment, no contracts — from the network trusted since 1998.`,
-  question: `How do I promote my ${fmt.name.toLowerCase()}?`,
-  quickAnswer: `Promote a ${fmt.name.toLowerCase()} by putting it in front of people who play music for audiences: ${fmt.answer} One Digiwaxx campaign services it to 30,000+ DJs with Digiwaxx Radio and DJ Call features on top.`,
-  longAnswer: fmt.intro,
-  sections: [
-    { h2: `What a ${fmt.name} Campaign Includes`, html: OFFER },
-    { h2: `How It Works for a ${fmt.name}`, html: fmt.how },
-    {
-      h2: 'Why DJs First',
-      html: `<p>Every format benefits from the same physics: DJs are the last audiences with no skip button. A ${fmt.name.toLowerCase()} with real DJ activity behind it generates the searches, saves, and clips that make every other channel — playlists, radio, press, bookings — easier to win. That access is what you are buying: one submission, the whole network.</p>`,
-    },
-  ],
-  faq: fmt.faq,
-  related: fmt.related,
-  cta: { kicker: 'Ready?', headline: `Launch your ${fmt.name.toLowerCase()} campaign.`, sub: 'Starter $175 · Elite $199 — one-time payment, no contracts, live since 1998.', button: 'Promote My Record' },
-});
-
-const FORMATS = [
-  {
-    slug: 'single', name: 'Single', featured: true,
-    answer: 'service it to DJs before and during release week, stack playlist and radio pushes on the reaction, and keep waves coming for 60 days.',
-    intro: 'The single is the unit of momentum in modern music — one record, fully worked, beats ten records uploaded quietly. A single campaign concentrates everything into one story: one hook, one artwork, one ask, serviced to every DJ format at once.',
-    how: `<p>Submit the record (clean, dirty, and instrumental) and it goes out to the network while the Digiwaxx Radio feature runs alongside. Time it 1–2 weeks before release day for maximum week-one velocity, or run it on a live record — DJs care whether it works, not when it dropped. Pair it with the <a href="/campaigns/60-day-release-plan">60-Day Release Plan</a> to run the full rollout around it.</p>`,
-    faq: [
-      { q: 'When should I start promoting my single?', a: 'Ideally 2–3 weeks before release so DJs have it before street date. Already out? The same campaign works — pools service live records every day.' },
-      { q: 'What files do I need?', a: 'Clean, dirty, and instrumental versions, mastered, with correct metadata. No clean version cuts your radio and mixshow reach to nearly zero.' },
-    ],
-    related: ['60-day-release-plan', 'how-to-release-a-single', 'how-to-promote-a-single-after-release', 'release-day-checklist'],
-  },
-  {
-    slug: 'album', name: 'Album',
-    answer: 'lead with the strongest 1–2 focus tracks serviced to DJs, run the album as a story across 8–12 weeks, and let each single pull listeners into the full project.',
-    intro: 'Albums fail on streaming when they are promoted as one event. They win when they are promoted as a season: focus tracks carry the campaign, the album is the destination, and every DJ spin or playlist add on a single sells the whole body of work.',
-    how: `<p>Pick the one or two records DJs can actually play — club energy, radio-clean — and campaign those through the network while the album provides the depth behind them. The Elite coverage layer does more for albums than for any other format: a project gives you a story worth telling, and an SEO-indexed write-up gives that story a permanent home.</p>`,
-    faq: [
-      { q: 'Should I promote every song on the album?', a: 'No — campaign the 1–2 focus tracks hard and let the album absorb the attention. You can run a second focus track 6–8 weeks later as a fresh wave.' },
-      { q: 'Before or after the album drops?', a: 'Start the first focus-track campaign 2–3 weeks before the album, then work post-release waves. Albums reward longer campaigns than singles.' },
-    ],
-    related: ['promote-my-single', 'how-many-songs-should-i-release', 'song-rollout-timeline', '60-day-release-plan'],
-  },
-  {
-    slug: 'ep', name: 'EP',
-    answer: 'treat it as 2–3 single campaigns sharing one identity — service the lead track to DJs, follow with the second focus track, and let the EP collect the audience.',
-    intro: 'The EP is the independent artist’s best format: enough songs to show range, few enough that every track can get real attention. The right promotion plan treats an EP as a short season of singles with a shared cover story.',
-    how: `<p>Service the lead track to the DJ network 2 weeks before the EP drops; release the EP; then campaign the second focus track 4–6 weeks later as a fresh news moment on the same project. Two waves, one body of work, and every listener either wave earns lands on a page with more to play.</p>`,
-    faq: [
-      { q: 'How many tracks should an EP have?', a: 'Four to six is the sweet spot — enough to feel like a project, small enough that your two focus tracks are half the tracklist.' },
-      { q: 'EP or three singles?', a: 'If the songs share a sound and story, the EP gives you a bigger artifact for press and coverage while still allowing single-style campaigns per track. If they don’t belong together, release them as singles.' },
-    ],
-    related: ['promote-my-single', 'promote-my-album', 'how-to-build-anticipation', 'song-rollout-timeline'],
-  },
-  {
-    slug: 'mixtape', name: 'Mixtape',
-    answer: 'lean into DJ culture — the format was born there: service the standout records to DJs, use free platforms like Audiomack for reach, and let the tape build the name.',
-    intro: 'The mixtape is hip hop’s proving ground — the format that built careers from 50 Cent to Wayne to the blog era, and its engine was always DJs. A mixtape campaign done right goes back to that source: get the standout records into working DJ crates and let the tape do what tapes do — build a name faster than a polished single can.',
-    how: `<p>Pick the 1–2 hardest records on the tape and service them to the network with clean edits and instrumentals (freestyle-friendly instrumentals are mixtape currency). Run the tape itself free and frictionless — Audiomack, YouTube, DSPs if cleared — and use the DJ activity and coverage to make the tape an event, not an upload.</p>`,
-    faq: [
-      { q: 'Can mixtapes go on Spotify and Apple Music?', a: 'Only with cleared samples and beats you have rights to. Uncleared material stays on mixtape-native platforms — which is fine: the tape’s job is heat and name recognition, not royalties.' },
-      { q: 'Do DJs still care about mixtapes?', a: 'DJs care about records that work. A standout mixtape record serviced properly gets treated exactly like a single — and a tape with two working records becomes a story.' },
-    ],
-    related: ['promote-my-single', 'how-to-promote-a-rap-song', 'audiomack-promotion', 'get-club-plays'],
-  },
-];
-
+// Single, EP, album and mixtape live on one page, /promote/promote-my-music,
+// written by scripts/seo/build_release_page.py.
 const headTerm = (p) => ({
   slug: p.slug,
   category: 'services',
@@ -121,7 +52,7 @@ const HEAD_TERMS = [
       { q: 'What do I need to get started?', a: 'A finished, mastered record — ideally with clean, dirty, and instrumental versions — plus artwork and your basic info. Submit and the campaign starts from there.' },
       { q: 'Do you work with unsigned artists?', a: 'Yes — most Digiwaxx campaigns are for independent artists. The network judges records, not rosters.' },
     ],
-    related: ['independent-music-promotion', 'promote-my-single', 'how-much-does-music-promotion-cost', 'what-happens-after-you-submit-music'],
+    related: ['independent-music-promotion', 'how-much-does-music-promotion-cost', 'what-happens-after-you-submit-music'],
   },
   {
     slug: 'independent-music-promotion', featured: true,
@@ -193,7 +124,7 @@ const AUDIENCES = [
       { q: 'Can we service multiple releases?', a: 'Yes — each release runs as its own campaign, so a label can put its whole front-line schedule through the network and prioritize by tier.' },
       { q: 'Do you work with distribution partners?', a: 'Pool servicing is independent of your distribution — it complements whatever DSP delivery you already have. Submit the DJ-ready files and the campaign runs alongside your release plan.' },
     ],
-    related: ['music-promotion-service', 'how-record-pools-work', 'promote-my-single', 'what-happens-after-you-submit-music'],
+    related: ['music-promotion-service', 'how-record-pools-work', 'what-happens-after-you-submit-music'],
   },
   {
     slug: 'managers', name: 'Managers',
@@ -237,7 +168,7 @@ const AUDIENCES = [
       { q: 'Can I submit a record I produced but don’t perform on?', a: 'Submit with the artist’s agreement — the campaign promotes the record, and correct credits make sure the production name travels with it.' },
       { q: 'Do DJs actually read producer credits?', a: 'The good ones, obsessively — knowing who is producing heat is part of the job. Correct metadata is how your name compounds across records.' },
     ],
-    related: ['promote-my-single', 'how-club-djs-discover-new-songs', 'promote-my-mixtape', 'i-made-a-song'],
+    related: ['how-club-djs-discover-new-songs', 'i-made-a-song'],
   },
   {
     slug: 'djs', name: 'DJs',
@@ -264,7 +195,6 @@ const AUDIENCES = [
 ];
 
 module.exports = [
-  ...FORMATS.map(releaseCampaign),
   ...HEAD_TERMS.map(headTerm),
   ...AUDIENCES.map(audience),
 ];

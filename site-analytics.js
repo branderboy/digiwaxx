@@ -20,6 +20,34 @@
   });
   window.gtag('js', new Date());
   window.gtag('config', ID);
+
+  // Count what matters: saved forms, PayPal starts and phone taps. Only the page
+  // and the kind of form are sent, never anything a visitor typed.
+  var FORMS = {
+    '/api/leads': ['generate_lead', 'record_submission'],
+    '/api/campaign-leads': ['generate_lead', 'inquiry'],
+    '/api/paypal-click': ['begin_checkout', 'order'],
+    '/api/assets': ['submit_music_links', 'music_links']
+  };
+  var send = window.fetch;
+  window.fetch = function (input, init) {
+    var sent = send.apply(this, arguments);
+    try {
+      var url = new URL(typeof input === 'string' ? input : input.url || String(input), location.href);
+      var hit = url.origin === location.origin && init && String(init.method).toUpperCase() === 'POST' && FORMS[url.pathname];
+      if (hit) {
+        sent.then(function (res) {
+          if (res.ok) window.gtag('event', hit[0], { form_type: hit[1], transport_type: 'beacon' });
+        }, function () {});
+      }
+    } catch (e) { /* counting must never break a form */ }
+    return sent;
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a) window.gtag('event', 'phone_tap', { transport_type: 'beacon' });
+  });
+
   var s = document.createElement('script');
   s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
