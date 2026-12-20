@@ -1623,8 +1623,8 @@
                         <td>${c.contact_phone ? `<a href="tel:${safe(c.contact_phone)}" style="color:#ffd700;">${safe(c.contact_phone)}</a>` : '—'}</td>
                         <td>${safe(c.contact_name) || '—'}</td>
                         <td>${[c.artist_name, c.song_title].filter(Boolean).map(safe).join(' / ') || '—'}</td>
-                        <td>${[links(c.music_link), links(c.image_links)].filter(Boolean).join('<br>') || '—'}</td>
-                        <td>${safe(c.notes) || '—'}</td>
+                        <td>${[['', c.music_link], ['Clean: ', c.clean_url], ['Clean WAV: ', c.clean_wav_url], ['Dirty: ', c.dirty_url], ['Instr: ', c.instrumental_url], ['Acapella: ', c.acapella_url], ['Video: ', c.video_url], ['', c.image_links]].map(([t, v]) => links(v) && t + links(v)).filter(Boolean).join('<br>') || '—'}</td>
+                        <td>${[c.release_date && 'Release: ' + safe(c.release_date), safe(c.notes)].filter(Boolean).join('<br>') || '—'}</td>
                     </tr>
                 `).join('');
             } catch (e) {
@@ -1685,7 +1685,7 @@
                     return;
                 }
 
-                const fileLink = (url, lbl) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${lbl}</a>` : '';
+                const fileLink = (url, lbl) => /^https?:\/\//i.test(url || '') ? `<a href="${esc(url).replace(/"/g, '&quot;')}" target="_blank" rel="noopener">${lbl}</a>` : esc(url);
                 const receiptCell = a => {
                     if (!a.receipt_url) return '—';
                     return /^https?:\/\//i.test(a.receipt_url)
@@ -1695,12 +1695,12 @@
                 tbody.innerHTML = data.assets.map(a => `
                     <tr>
                         <td>${new Date(a.created_at + 'Z').toLocaleDateString()}</td>
-                        <td class="truncate"><strong>${esc(a.song_title)}</strong>${a.notes ? `<br><span style="color:#888;font-size:0.75rem;">${esc(a.notes)}</span>` : ''}</td>
+                        <td class="truncate"><strong>${esc(a.song_title)}</strong>${a.release_date ? `<br><span style="color:#888;font-size:0.75rem;">Release: ${esc(a.release_date)}</span>` : ''}${a.notes ? `<br><span style="color:#888;font-size:0.75rem;">${esc(a.notes)}</span>` : ''}</td>
                         <td>${esc(a.artist_name)}</td>
                         <td>${esc(a.producer) || '—'}</td>
                         <td>${esc(a.label) || '—'}</td>
                         <td class="truncate">${esc(a.contact_name)}${a.contact_name ? '<br>' : ''}${esc(a.email)}</td>
-                        <td>${[fileLink(a.clean_url, 'Clean'), fileLink(a.dirty_url, 'Dirty'), fileLink(a.instrumental_url, 'Instr'), fileLink(a.logo_url, 'Logo')].filter(Boolean).join(' · ') || '—'}</td>
+                        <td>${[fileLink(a.folder_url, 'Folder'), fileLink(a.clean_url, 'Clean'), fileLink(a.clean_wav_url, 'Clean WAV'), fileLink(a.dirty_url, 'Dirty'), fileLink(a.instrumental_url, 'Instr'), fileLink(a.acapella_url, 'Acapella'), fileLink(a.cover_url, 'Cover'), fileLink(a.logo_url, 'Logo'), fileLink(a.video_url, 'Video')].filter(Boolean).join(' · ') || '—'}</td>
                         <td class="truncate" style="font-size: 0.8rem;">${receiptCell(a)}</td>
                         <td><span class="badge badge-${a.status}">${a.status}</span></td>
                         <td>

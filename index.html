@@ -1680,6 +1680,11 @@
         textarea.fnl-input { resize: vertical; min-height: 5.5rem; }
         .fnl-help { font-size: 0.85rem; line-height: 1.4; margin: -0.15rem 0 0.45rem; }
         .fnl-optional { font-weight: 400; letter-spacing: 0; text-transform: none; }
+        .fnl-more { margin-bottom: 1rem; }
+        .fnl-more summary { padding: 0.8rem 0; font-weight: 700; line-height: 1.4; cursor: pointer; }
+        .fnl-more[open] summary { margin-bottom: 0.4rem; }
+        #funnelOverlay .fnl-more summary { color: #a82e5e; }
+        #funnelOverlay .fnl-more summary:focus-visible { outline: 2px solid #a82e5e; outline-offset: 2px; }
         .fnl-input-error { font-size: 0.9rem; font-weight: 700; margin: -0.7rem 0 1rem; }
         #funnelOverlay .fnl-group legend { color: #1a0a18; }
         #funnelOverlay .fnl-help, #funnelOverlay .fnl-optional { color: #5c5561; }
@@ -2372,13 +2377,30 @@
                             <label class="fnl-label" for="fnlSong">Song Title <span data-fnl-mark></span></label>
                             <input class="fnl-input" type="text" id="fnlSong" name="song_title" enterkeyhint="next" maxlength="200" data-fnl-music>
                             <label class="fnl-label" for="fnlMusic">Link to Your Music <span data-fnl-mark></span></label>
-                            <p class="fnl-help" id="fnlMusicHelp">Google Drive, Dropbox, SoundCloud or Spotify. Make sure anyone with the link can open it.</p>
+                            <p class="fnl-help" id="fnlMusicHelp">A folder link is best: Google Drive, Dropbox or MediaFire. SoundCloud and Spotify work too. Make sure anyone with the link can open it.</p>
                             <input class="fnl-input" type="url" id="fnlMusic" name="music_link" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="1000" aria-describedby="fnlMusicHelp" data-fnl-music data-fnl-url>
+                            <details class="fnl-more" id="fnlVersions">
+                                <summary>Add a link for each version (optional)</summary>
+                                <label class="fnl-label" for="fnlClean">Clean MP3</label>
+                                <input class="fnl-input" type="url" id="fnlClean" name="clean_url" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="1000" data-fnl-url>
+                                <label class="fnl-label" for="fnlCleanWav">Clean WAV</label>
+                                <input class="fnl-input" type="url" id="fnlCleanWav" name="clean_wav_url" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="1000" data-fnl-url>
+                                <label class="fnl-label" for="fnlDirty">Dirty / Explicit</label>
+                                <input class="fnl-input" type="url" id="fnlDirty" name="dirty_url" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="1000" data-fnl-url>
+                                <label class="fnl-label" for="fnlInstrumental">Instrumental</label>
+                                <input class="fnl-input" type="url" id="fnlInstrumental" name="instrumental_url" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="1000" data-fnl-url>
+                                <label class="fnl-label" for="fnlAcapella">Acapella</label>
+                                <input class="fnl-input" type="url" id="fnlAcapella" name="acapella_url" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="1000" data-fnl-url>
+                            </details>
+                            <label class="fnl-label" for="fnlRelease">Release Date <span class="fnl-optional">optional</span></label>
+                            <input class="fnl-input" type="date" id="fnlRelease" name="release_date">
+                            <label class="fnl-label" for="fnlVideo">Video Link <span class="fnl-optional">optional</span></label>
+                            <input class="fnl-input" type="url" id="fnlVideo" name="video_url" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="1000" data-fnl-url>
                             <label class="fnl-label" for="fnlImages">Links to Your Images <span class="fnl-optional">optional</span></label>
                             <p class="fnl-help" id="fnlImagesHelp">Cover art, photos or logo. One link per line.</p>
                             <textarea class="fnl-input" id="fnlImages" name="image_links" rows="3" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="2000" aria-describedby="fnlImagesHelp"></textarea>
                             <label class="fnl-label" for="fnlNotes">Anything Else We Should Know <span class="fnl-optional">optional</span></label>
-                            <p class="fnl-help" id="fnlNotesHelp">Release date, social pages, clean or dirty version, special requests.</p>
+                            <p class="fnl-help" id="fnlNotesHelp">Social pages, producer, label, special requests.</p>
                             <textarea class="fnl-input" id="fnlNotes" name="notes" rows="3" maxlength="2000" aria-describedby="fnlNotesHelp"></textarea>
                         </fieldset>
                     </div>
@@ -2802,7 +2824,11 @@
             const box = fnl('fnlContactError');
             box.textContent = bad.length ? (bad.length === 1 ? 'One field needs fixing above.' : bad.length + ' fields need fixing above.') : '';
             box.classList.toggle('show', bad.length > 0);
-            if (bad.length) return bad[0].focus();
+            if (bad.length) {
+                // A closed section would hide the field that needs fixing.
+                bad.forEach(el => { const more = el.closest('details'); if (more) more.open = true; });
+                return bad[0].focus();
+            }
             fnlEnterSummary();
         }
 

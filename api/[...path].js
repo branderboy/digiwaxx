@@ -45,6 +45,13 @@ async function initDB() {
     ALTER TABLE paypal_clicks ADD COLUMN IF NOT EXISTS music_link TEXT;
     ALTER TABLE paypal_clicks ADD COLUMN IF NOT EXISTS image_links TEXT;
     ALTER TABLE paypal_clicks ADD COLUMN IF NOT EXISTS notes TEXT;
+    ALTER TABLE paypal_clicks ADD COLUMN IF NOT EXISTS clean_url TEXT;
+    ALTER TABLE paypal_clicks ADD COLUMN IF NOT EXISTS clean_wav_url TEXT;
+    ALTER TABLE paypal_clicks ADD COLUMN IF NOT EXISTS dirty_url TEXT;
+    ALTER TABLE paypal_clicks ADD COLUMN IF NOT EXISTS instrumental_url TEXT;
+    ALTER TABLE paypal_clicks ADD COLUMN IF NOT EXISTS acapella_url TEXT;
+    ALTER TABLE paypal_clicks ADD COLUMN IF NOT EXISTS video_url TEXT;
+    ALTER TABLE paypal_clicks ADD COLUMN IF NOT EXISTS release_date TEXT;
     CREATE TABLE IF NOT EXISTS purchases (
       id TEXT PRIMARY KEY,
       lead_id TEXT REFERENCES leads(id),
@@ -227,6 +234,12 @@ async function initDB() {
       status TEXT DEFAULT 'new',
       created_at TIMESTAMPTZ DEFAULT NOW()
     );
+    ALTER TABLE asset_submissions ADD COLUMN IF NOT EXISTS folder_url TEXT;
+    ALTER TABLE asset_submissions ADD COLUMN IF NOT EXISTS clean_wav_url TEXT;
+    ALTER TABLE asset_submissions ADD COLUMN IF NOT EXISTS acapella_url TEXT;
+    ALTER TABLE asset_submissions ADD COLUMN IF NOT EXISTS cover_url TEXT;
+    ALTER TABLE asset_submissions ADD COLUMN IF NOT EXISTS video_url TEXT;
+    ALTER TABLE asset_submissions ADD COLUMN IF NOT EXISTS release_date TEXT;
     CREATE TABLE IF NOT EXISTS campaign_leads (
       id TEXT PRIMARY KEY,
       company TEXT NOT NULL,
@@ -594,7 +607,8 @@ module.exports = async (req, res) => {
       const id = uuid();
       const ip = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
       const ua = req.headers['user-agent'];
-      const fields = ['contact_name', 'contact_email', 'contact_phone', 'artist_name', 'song_title', 'music_link', 'image_links', 'notes'];
+      const fields = ['contact_name', 'contact_email', 'contact_phone', 'artist_name', 'song_title', 'music_link', 'image_links', 'notes',
+        'clean_url', 'clean_wav_url', 'dirty_url', 'instrumental_url', 'acapella_url', 'video_url', 'release_date'];
       const o = Object.fromEntries(fields.map(f => [f, body[f] ? String(body[f]).slice(0, 2000) : null]));
       await pool.query(
         `INSERT INTO paypal_clicks (id, tier, price, lead_id, ip_address, user_agent, ${fields.join(', ')})
@@ -608,7 +622,9 @@ module.exports = async (req, res) => {
         subject: 'New order: ' + product + ' $' + price + ' - ' + (o.artist_name || o.contact_name || o.contact_email || 'no name'),
         heading: 'New Order, Payment Not Confirmed Yet',
         rows: [['Order', product], ['Price', '$' + price], ['Name', o.contact_name], ['Email', o.contact_email], ['Phone', o.contact_phone],
-          ['Artist', o.artist_name], ['Song', o.song_title], ['Music link', o.music_link], ['Image links', o.image_links], ['Notes', o.notes]],
+          ['Artist', o.artist_name], ['Song', o.song_title], ['Release date', o.release_date], ['Music link', o.music_link],
+          ['Clean', o.clean_url], ['Clean WAV', o.clean_wav_url], ['Dirty', o.dirty_url], ['Instrumental', o.instrumental_url], ['Acapella', o.acapella_url],
+          ['Video', o.video_url], ['Image links', o.image_links], ['Notes', o.notes]],
         note: 'The buyer filled in the order form and was sent to PayPal. This is not proof of payment: match it to the PayPal receipt. Also listed in the admin under Checkouts.',
         replyTo: o.contact_email
       });
@@ -617,21 +633,24 @@ module.exports = async (req, res) => {
 
     if (url === '/api/assets' && req.method === 'POST') {
       const { song_title, artist_name, producer, label, contact_name, email,
-              clean_url, dirty_url, instrumental_url, logo_url, receipt_url, notes } = body;
+              clean_url, dirty_url, instrumental_url, logo_url, receipt_url, notes,
+              folder_url, clean_wav_url, acapella_url, cover_url, video_url, release_date } = body;
       if (!song_title || !artist_name || !email) {
         return json(res, { error: 'Song title, artist name, and email are required' }, 400);
       }
-      if (!clean_url && !dirty_url && !instrumental_url) {
+      if (!folder_url && !clean_url && !clean_wav_url && !dirty_url && !instrumental_url) {
         return json(res, { error: 'Add a link to at least one version of your music' }, 400);
       }
       const id = uuid();
       await pool.query(
         `INSERT INTO asset_submissions
            (id, song_title, artist_name, producer, label, contact_name, email,
-            clean_url, dirty_url, instrumental_url, logo_url, receipt_url, notes)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)`,
+            clean_url, dirty_url, instrumental_url, logo_url, receipt_url, notes,
+            folder_url, clean_wav_url, acapella_url, cover_url, video_url, release_date)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19)`,
         [id, song_title, artist_name, producer || null, label || null, contact_name || null, email,
-         clean_url || null, dirty_url || null, instrumental_url || null, logo_url || null, receipt_url || null, notes || null]
+         clean_url || null, dirty_url || null, instrumental_url || null, logo_url || null, receipt_url || null, notes || null,
+         folder_url || null, clean_wav_url || null, acapella_url || null, cover_url || null, video_url || null, release_date || null]
       );
 
       // Notify the team; submission already saved, so email failures are non-fatal
@@ -650,10 +669,16 @@ module.exports = async (req, res) => {
             row('Label', escHtml(label)) +
             row('Contact', escHtml(contact_name)) +
             row('Email', `<a href="mailto:${escHtml(email)}">${escHtml(email)}</a>`) +
+            row('Release date', escHtml(release_date)) +
+            row('Folder', link(folder_url)) +
             row('Clean', link(clean_url)) +
+            row('Clean WAV', link(clean_wav_url)) +
             row('Dirty', link(dirty_url)) +
             row('Instrumental', link(instrumental_url)) +
+            row('Acapella', link(acapella_url)) +
+            row('Cover art', link(cover_url)) +
             row('Logo', link(logo_url)) +
+            row('Video', link(video_url)) +
             row('Receipt / TX ID', /^https?:\/\//i.test(receipt_url || '') ? link(receipt_url) : escHtml(receipt_url)) +
             row('Notes', escHtml(notes)) +
             `</table>` +
