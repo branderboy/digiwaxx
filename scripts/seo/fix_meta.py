@@ -23,7 +23,7 @@ SPLITS = [": ", ", ", " & ", " and ", " - ", " – "]
 # clause cost more meaning than it saved.
 DESC_OVERRIDES = {
     "answers/can-independent-artists-use-digiwaxx.html":
-        "Yes, most Digiwaxx campaigns are for independent artists. What you need, what it costs ($99 to $199 one-time), and what happens after you submit.",
+        "Yes, most Digiwaxx campaigns are for independent artists. What you need, what it costs ($175 to $199 one-time), and what happens after you submit.",
     "answers/does-radio-promotion-still-work.html":
         "Radio still reaches most adults weekly and converts to streams, legitimacy, and bookings. What radio promotion does in 2026 and how independents access it.",
     "answers/how-record-pools-work.html":

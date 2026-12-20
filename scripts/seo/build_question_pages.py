@@ -42,7 +42,7 @@ CTA = """<section class="cta-block">
   <h2>Submit your record to Digiwaxx.</h2>
   <p class="cta-sub">Your music in front of 30,000+ club, radio and mixshow DJs, the network that has been breaking records since 1998.</p>
   <a class="cta-btn" href="/#pricing">Promote My Record &rarr;</a>
-  <p class="cta-tiers">Starter $99 &middot; Pro $149 &middot; Elite $199, one-time payment, no contracts.</p>
+  <p class="cta-tiers">Starter $175 &middot; Elite $199, one-time payment, no contracts.</p>
 </section>
 
 <div class="funnel-strip">
@@ -62,7 +62,7 @@ PAGES = [
         "question": "Is Digiwaxx still in service, and can I still send it my music?",
         "qa": "Yes. Digiwaxx is still in service in 2026. It has serviced records to DJs since 1998, "
               "and this site, promote.digiwaxx.com, takes artist and label submissions right now "
-              "through three campaigns: Starter, Pro and Elite.",
+              "through two campaigns: Starter and Elite.",
         "long": "People search this because Digiwaxx has been around a long time and the music business "
                 "has changed around it. The short version: the record pool is still running, the DJ "
                 "network is still being serviced, and new records are still going out to it.",
@@ -70,7 +70,7 @@ PAGES = [
             ("What Digiwaxx Does in 2026", """<ul>
 <li><strong>Record pool placement:</strong> your record goes into the Digiwaxx DJ network of 30,000+ club, mixshow, radio and mobile DJs</li>
 <li><strong>Digiwaxx Radio:</strong> every campaign gets the &ldquo;Make It or Break It&rdquo; feature</li>
-<li><strong>DJ Call:</strong> Pro campaigns are featured on the NEW MUSIC WEDNESDAYS DJ Call, plus an Instagram story on @digiwaxx</li>
+<li><strong>DJ Call:</strong> Elite campaigns are featured on the NEW MUSIC WEDNESDAYS DJ Call, plus an Instagram story on @digiwaxx</li>
 <li><strong>Coverage and reporting:</strong> Elite adds a Performance Snapshot Report and an official Digiwaxx.com artist write-up</li>
 </ul>"""),
             ("How to Check for Yourself", """<p>You do not have to take a page's word for it. Submit a record through the form on the <a href="/#pricing">home page</a> and the team reviews it within 72 hours. You can also reach the desk directly on the <a href="/contact">contact page</a>, or see what is being posted on Instagram at @digiwaxx.</p>"""),
@@ -80,7 +80,7 @@ PAGES = [
             ("Is Digiwaxx a record pool?",
              "Yes. Digiwaxx is a record pool: it delivers new music from artists and labels to working DJs, and it has done that since 1998."),
             ("How do I submit my music to Digiwaxx?",
-             "Fill out the form on the home page with your artist name, song title and a link to the record, then choose Starter, Pro or Elite. It is a one-time payment with no contract."),
+             "Fill out the form on the home page with your artist name, song title and a link to the record, then choose Starter or Elite. It is a one-time payment with no contract."),
             ("Can artists outside the U.S. use Digiwaxx?",
              "Yes. International artists, labels and distributors send releases to the U.S. DJ network. The labels page and the Africa, Latin America and Asia pages explain how."),
             ("How long until my record goes out?",

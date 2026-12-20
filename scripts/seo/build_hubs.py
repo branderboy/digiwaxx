@@ -216,7 +216,7 @@ def build(section, cfg, cat):
   <h2>Submit your record to Digiwaxx.</h2>
   <p class="cta-sub">Your music in front of 30,000+ club, radio and mixshow DJs, the network that has been breaking records since 1998.</p>
   <a class="cta-btn" href="/#pricing">Promote My Record &rarr;</a>
-  <p class="cta-tiers">Starter $99 &middot; Pro $149 &middot; Elite $199, one-time payment, no contracts.</p>
+  <p class="cta-tiers">Starter $175 &middot; Elite $199, one-time payment, no contracts.</p>
 </section>
 </main>
 

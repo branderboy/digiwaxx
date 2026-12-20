@@ -732,8 +732,10 @@
 
         .pricing-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            max-width: 900px;
+            margin-inline: auto;
+            gap: 2.5rem;
             align-items: stretch;
         }
 
@@ -2120,7 +2122,7 @@
                     <div class="pricing-card animate-in" data-tier-card="starter">
                         <div class="card-header">
                             <h3 class="text-pink tier-name" data-key="starter_name">STARTER</h3>
-                            <div class="price">$99</div>
+                            <div class="price">$175</div>
                             <div class="price-label" data-key="price_label">One-time payment</div>
                             <div class="tagline italic bold">Get In The System</div>
                         </div>
@@ -2130,7 +2132,7 @@
                                 <li>Record pool placement</li>
                                 <li>Digiwaxx Radio &ldquo;Make It or Break It&rdquo; feature</li>
                             </ul>
-                            <a href="#" class="btn-buy" data-tier="starter" data-price="99" onclick="handlePayPalClick(event, 'Starter', 99)"><span class="pay-btn-text">PROMOTE MY RECORD &rarr;</span></a>
+                            <a href="#" class="btn-buy" data-tier="starter" data-price="175" onclick="handlePayPalClick(event, 'Starter', 175)"><span class="pay-btn-text">PROMOTE MY RECORD &rarr;</span></a>
                             <div class="paypal-note">
                                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h2v2h-2v-2zm0-8h2v6h-2V9z"/></svg>
                                 Secure PayPal checkout
@@ -2138,32 +2140,9 @@
                         </div>
                     </div>
 
-                    <!-- PRO (Featured) -->
-                    <div class="pricing-card featured animate-in" data-tier-card="pro">
-                        <div class="popular-badge">Most Popular</div>
-                        <div class="card-header">
-                            <h3 class="text-pink tier-name" data-key="pro_name">PRO</h3>
-                            <div class="price">$149</div>
-                            <div class="price-label" data-key="price_label">One-time payment</div>
-                            <div class="tagline italic bold">Turn The Lights On</div>
-                        </div>
-                        <div class="card-body">
-                            <p>Everything in Starter, plus stronger visibility.</p>
-                            <ul class="custom-bullets text-white tier-features" data-features-key="pro_features">
-                                <li>Everything in Starter</li>
-                                <li>IG story post on Digiwaxx</li>
-                                <li>Song featured as a Make It or Break It on NEW MUSIC WEDNESDAYS DJ Call</li>
-                            </ul>
-                            <a href="#" class="btn-buy" data-tier="pro" data-price="149" onclick="handlePayPalClick(event, 'Pro', 149)"><span class="pay-btn-text">PROMOTE MY RECORD &rarr;</span></a>
-                            <div class="paypal-note">
-                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h2v2h-2v-2zm0-8h2v6h-2V9z"/></svg>
-                                Secure PayPal checkout
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- ELITE -->
-                    <div class="pricing-card animate-in" data-tier-card="elite">
+                    <!-- ELITE (Featured, includes the former Pro package) -->
+                    <div class="pricing-card featured animate-in" data-tier-card="elite">
+                        <div class="popular-badge">Best Value</div>
                         <div class="card-header">
                             <h3 class="text-pink tier-name" data-key="elite_name">ELITE</h3>
                             <div class="price">$199</div>
@@ -2171,9 +2150,11 @@
                             <div class="tagline italic bold">Heavy Rotation Energy</div>
                         </div>
                         <div class="card-body">
-                            <p>Everything in Pro, plus deeper industry exposure.</p>
+                            <p>Everything in Starter, plus stronger visibility and deeper industry exposure.</p>
                             <ul class="custom-bullets text-white tier-features" data-features-key="elite_features">
-                                <li>Everything in Pro</li>
+                                <li>Everything in Starter</li>
+                                <li>IG story post on Digiwaxx</li>
+                                <li>Song featured as a Make It or Break It on NEW MUSIC WEDNESDAYS DJ Call</li>
                                 <li>Performance Snapshot Report</li>
                                 <li>Official Digiwaxx.com artist coverage &amp; write-up (SEO indexed)</li>
                             </ul>
@@ -2330,7 +2311,7 @@
             if (!el) return;
             var names = ['Marcus T.', 'DJ Rello', 'Aisha K.', 'Jamal B.', 'Sofia R.', 'Trey W.', 'Nina P.', 'Andre M.', 'Keisha L.', 'Diego F.', 'Malik J.', 'Bianca S.', 'Quan D.', 'Tasha N.', 'DJ Vibe', 'Rico G.', 'Leila H.', 'Omar C.'];
             var cities = ['Atlanta, GA', 'Houston, TX', 'Brooklyn, NY', 'Chicago, IL', 'Miami, FL', 'Detroit, MI', 'Los Angeles, CA', 'Oakland, CA', 'Memphis, TN', 'Newark, NJ', 'Charlotte, NC', 'Dallas, TX', 'Philadelphia, PA', 'Baltimore, MD', 'Phoenix, AZ', 'New Orleans, LA'];
-            var actions = ['submitted their record', 'started a Pro campaign', 'joined the DJ blast', 'got on Elite rotation', 'dropped a new single', 'booked a Starter push', 'sent in their music'];
+            var actions = ['submitted their record', 'joined the DJ blast', 'got on Elite rotation', 'dropped a new single', 'booked a Starter push', 'sent in their music'];
             var nameEl = document.getElementById('spName');
             var metaEl = document.getElementById('spMeta');
             var avatarEl = document.getElementById('spAvatar');
@@ -2506,7 +2487,7 @@
             }
 
             // Pricing tier content
-            ['starter', 'pro', 'elite'].forEach(tier => {
+            ['starter', 'elite'].forEach(tier => {
                 const card = document.querySelector(`[data-tier-card="${tier}"]`);
                 if (!card) return;
                 if (c[tier + '_tagline']) { const el = card.querySelector('.tagline'); if (el) el.textContent = c[tier + '_tagline']; }
@@ -2683,9 +2664,9 @@
         });
 
         // ============ SALES FUNNEL ============
-        // Three packages, nothing else: pick a tier, optionally upgrade to the
+        // Two packages, nothing else: pick a tier, optionally upgrade to the
         // next one, leave an email + phone, pay.
-        const FNL_NEXT = { starter: 'pro', pro: 'elite', elite: null };
+        const FNL_NEXT = { starter: 'elite', elite: null };
         const FNL_STRATEGY = {
             name: 'Artist Boost Strategy Session (30-Min Zoom)',
             price: 50
@@ -2932,7 +2913,7 @@
                     body: JSON.stringify({
                         lead_id: currentLeadId,
                         tier: tier,
-                        price: tier === 'starter' ? 99 : tier === 'pro' ? 149 : tier === 'elite' ? 199 : 0,
+                        price: tier === 'starter' ? 175 : tier === 'elite' ? 199 : 0,
                         status: 'completed'
                     })
                 }).catch(() => {});

@@ -8,7 +8,7 @@
  * Afrobeats USA pillar), and six supporting guides that feed them.
  *
  * These sell label and distributor campaigns, a different buyer from the
- * $99 artist funnel: the CTA is a campaign request form posting to
+ * $175 artist funnel: the CTA is a campaign request form posting to
  * /api/campaign-leads, not the pricing table. The pricing table still gets
  * a block at the bottom of each page, because an artist who lands here with
  * one record is better served by the standard funnel than by a form asking
@@ -443,7 +443,7 @@ const PAGES = [
         { href: '/guides/how-to-reach-djs', cat: 'Guides', t: 'How to Reach DJs With Your Music' },
       ]),
     ],
-    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $99.', sub: 'The label form above is for release schedules and catalogues. A single record goes to the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
+    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $175.', sub: 'The label form above is for release schedules and catalogues. A single record goes to the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
   },
 
   /* ---- /ko : the Korean sales page */
@@ -558,7 +558,7 @@ const PAGES = [
         { href: '/promotion/latin-promotion-miami', cat: 'Género × Ciudad', t: 'Latin Promotion in Miami' },
       ]),
     ],
-    artistCta: { kicker: '¿Eres artista?', h2: 'La campaña estándar empieza en $99.', sub: 'El formulario de arriba es para sellos y distribuidoras. Un sencillo llega a la misma red de más de 30,000 DJs por el proceso estándar.', btn: 'Promote My Record' },
+    artistCta: { kicker: '¿Eres artista?', h2: 'La campaña estándar empieza en $175.', sub: 'El formulario de arriba es para sellos y distribuidoras. Un sencillo llega a la misma red de más de 30,000 DJs por el proceso estándar.', btn: 'Promote My Record' },
   },
 
   /* ---- /africa : the hub */
@@ -602,7 +602,7 @@ const PAGES = [
         { href: '/promotion/afrobeats-promotion-dmv', cat: 'Genre × City', t: 'Afrobeats Promotion in the DMV' },
       ]),
     ],
-    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $99.', sub: 'The form above is for labels, teams and catalogues. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
+    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $175.', sub: 'The form above is for labels, teams and catalogues. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
   },
 
   /* ---- /africa/nigeria-us-dj-promotion */
@@ -644,7 +644,7 @@ const PAGES = [
         { href: '/guides/how-nigerian-artists-promote-afrobeats-to-us-djs', cat: 'Guide', t: 'How Nigerian Artists Reach U.S. DJs' },
       ]),
     ],
-    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $99.', sub: 'The form above is for labels and teams. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
+    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $175.', sub: 'The form above is for labels and teams. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
   },
 
   /* ---- /africa/south-africa-amapiano-dj-promotion */
@@ -685,7 +685,7 @@ const PAGES = [
         { href: '/guides/amapiano-promotion-in-the-us', cat: 'Guide', t: 'Amapiano Promotion in the U.S.' },
       ]),
     ],
-    artistCta: { kicker: 'One producer, one record?', h2: 'The standard campaign starts at $99.', sub: 'The form above is for labels, producers with catalogues and distributors. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
+    artistCta: { kicker: 'One producer, one record?', h2: 'The standard campaign starts at $175.', sub: 'The form above is for labels, producers with catalogues and distributors. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
   },
 
   /* ---- /africa/ghana-afrobeats-dj-promotion */
@@ -726,7 +726,7 @@ const PAGES = [
         { href: '/guides/how-to-release-african-music-to-us-djs', cat: 'Guide', t: 'Releasing African Music to U.S. DJs' },
       ]),
     ],
-    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $99.', sub: 'The form above is for labels and teams. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
+    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $175.', sub: 'The form above is for labels and teams. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
   },
 
   /* ---- /africa/kenya-east-africa-music-promotion */
@@ -767,7 +767,7 @@ const PAGES = [
         { href: '/guides/how-to-release-african-music-to-us-djs', cat: 'Guide', t: 'Releasing African Music to U.S. DJs' },
       ]),
     ],
-    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $99.', sub: 'The form above is for labels and teams. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
+    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $175.', sub: 'The form above is for labels and teams. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
   },
 
   /* ---- /africa/afrobeats-dj-promotion-usa : the broad pillar */
@@ -809,7 +809,7 @@ const PAGES = [
         { href: '/promotion/afrobeats-promotion-houston', cat: 'Genre × City', t: 'Afrobeats Promotion in Houston' },
       ]),
     ],
-    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $99.', sub: 'The form above is for labels and teams. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
+    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $175.', sub: 'The form above is for labels and teams. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
   },
 
   /* ================================================================ world
@@ -882,7 +882,7 @@ const PAGES = [
         { href: '/es/promocion-dj-estados-unidos', cat: 'Latinoamérica', t: 'Promoción para DJs en EE. UU.' },
       ]),
     ],
-    artistCta: { kicker: '¿Artista independiente?', h2: 'La campaña estándar empieza en $99.', sub: 'El formulario de arriba es para sellos y managers. Un sencillo llega a la misma red de más de 30,000 DJs por el proceso estándar.', btn: 'Promote My Record' },
+    artistCta: { kicker: '¿Artista independiente?', h2: 'La campaña estándar empieza en $175.', sub: 'El formulario de arriba es para sellos y managers. Un sencillo llega a la misma red de más de 30,000 DJs por el proceso estándar.', btn: 'Promote My Record' },
   },
 
   /* ---- /br : Brazil, in Portuguese. The biggest unserved market on the list. */
@@ -945,7 +945,7 @@ const PAGES = [
         { href: '/promotion/latin-promotion-miami', cat: 'Cidade', t: 'Latin Promotion in Miami' },
       ]),
     ],
-    artistCta: { kicker: 'Artista com uma faixa?', h2: 'A campanha padrão começa em US$ 99.', sub: 'O formulário acima é para selos e equipes. Uma faixa chega à mesma rede de mais de 30.000 DJs pelo processo padrão.', btn: 'Promote My Record' },
+    artistCta: { kicker: 'Artista com uma faixa?', h2: 'A campanha padrão começa em US$ 175.', sub: 'O formulário acima é para selos e equipes. Uma faixa chega à mesma rede de mais de 30.000 DJs pelo processo padrão.', btn: 'Promote My Record' },
   },
 
   /* ---- /co : Colombia, the urbano hit factory. */
@@ -1008,7 +1008,7 @@ const PAGES = [
         { href: '/es/promocion-dj-estados-unidos', cat: 'Latinoamérica', t: 'Promoción para DJs en EE. UU.' },
       ]),
     ],
-    artistCta: { kicker: '¿Artista independiente?', h2: 'La campaña estándar empieza en $99.', sub: 'El formulario de arriba es para sellos y managers. Un sencillo llega a la misma red de más de 30,000 DJs por el proceso estándar.', btn: 'Promote My Record' },
+    artistCta: { kicker: '¿Artista independiente?', h2: 'La campaña estándar empieza en $175.', sub: 'El formulario de arriba es para sellos y managers. Un sencillo llega a la misma red de más de 30,000 DJs por el proceso estándar.', btn: 'Promote My Record' },
   },
 
   /* ---- /conosur : Chile and Argentina, the per-capita viral champions. */
@@ -1031,7 +1031,7 @@ const PAGES = [
 <li><b>Seguimiento:</b> el segundo contacto que convierte un archivo entregado en un tema sonando</li>
 <li><b>Reporte de campaña:</b> entrega y respuesta, por lanzamiento</li>
 </ul>` },
-      { h2: 'Para sellos, managers y artistas', html: `<p>Escena que crece rápido con presupuesto medido: por eso existen dos puertas. El formulario de abajo escala campañas de sello por sencillo o catálogo, y la campaña estándar de $99 pone un solo tema en la misma red sin más vueltas. Escríbenos en español o inglés; respondemos dentro de dos días hábiles.</p>` },
+      { h2: 'Para sellos, managers y artistas', html: `<p>Escena que crece rápido con presupuesto medido: por eso existen dos puertas. El formulario de abajo escala campañas de sello por sencillo o catálogo, y la campaña estándar de $175 pone un solo tema en la misma red sin más vueltas. Escríbenos en español o inglés; respondemos dentro de dos días hábiles.</p>` },
       { h2: 'Materiales necesarios', html: `<ul>
 <li>Audio de alta calidad: WAV o MP3 de 320 kbps</li>
 <li>Versión limpia para mixshow y radio</li>
@@ -1070,7 +1070,7 @@ const PAGES = [
         { href: '/promotion/latin-music-promotion', cat: 'Género', t: 'Latin Music Promotion' },
       ]),
     ],
-    artistCta: { kicker: '¿Artista independiente?', h2: 'La campaña estándar empieza en $99.', sub: 'Un sencillo llega a la misma red de más de 30,000 DJs por el proceso estándar, sin formularios de sello.', btn: 'Promote My Record' },
+    artistCta: { kicker: '¿Artista independiente?', h2: 'La campaña estándar empieza en $175.', sub: 'Un sencillo llega a la misma red de más de 30,000 DJs por el proceso estándar, sin formularios de sello.', btn: 'Promote My Record' },
   },
 
   /* ---- /uk : London holds budgets for UK rap and half the diaspora. */
@@ -1115,7 +1115,7 @@ const PAGES = [
         { href: '/promotion/hip-hop-promotion', cat: 'Genre', t: 'Hip Hop Promotion' },
       ]),
     ],
-    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $99.', sub: 'The form above is for labels and managers. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
+    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $175.', sub: 'The form above is for labels and managers. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
   },
 
   /* ---- /fr : Paris and the Francophone bridge, in French. */
@@ -1178,7 +1178,7 @@ const PAGES = [
         { href: '/promotion/afrobeats-promotion-new-york', cat: 'Genre × Ville', t: 'Afrobeats Promotion in New York' },
       ]),
     ],
-    artistCta: { kicker: 'Artiste avec un seul titre ?', h2: 'La campagne standard commence à 99 $.', sub: 'Le formulaire ci-dessus est pour les labels et équipes. Un titre seul atteint le même réseau de plus de 30 000 DJs par le parcours standard.', btn: 'Promote My Record' },
+    artistCta: { kicker: 'Artiste avec un seul titre ?', h2: 'La campagne standard commence à 175 $.', sub: 'Le formulaire ci-dessus est pour les labels et équipes. Un titre seul atteint le même réseau de plus de 30 000 DJs par le parcours standard.', btn: 'Promote My Record' },
   },
 
   /* ---- /ca : Toronto, the Punjabi wave HQ and diaspora capital. */
@@ -1223,7 +1223,7 @@ const PAGES = [
         { href: '/labels', cat: 'International', t: 'U.S. DJ Promotion for International Labels' },
       ]),
     ],
-    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $99.', sub: 'The form above is for labels and teams. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
+    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $175.', sub: 'The form above is for labels and teams. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
   },
 
   /* ---- /jp : Japan, the #2 market. High budget, patient intent. */
@@ -1330,7 +1330,7 @@ const PAGES = [
         { href: '/labels', cat: 'International', t: 'U.S. DJ Promotion for International Labels' },
       ]),
     ],
-    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $99.', sub: 'The form above is for labels and teams. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
+    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $175.', sub: 'The form above is for labels and teams. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
   },
 
   /* ---- /id : Indonesia, in Bahasa. Scale-consumption market, early funnel. */
@@ -1392,7 +1392,7 @@ const PAGES = [
         { href: '/ph/us-dj-promotion-for-filipino-artists', cat: 'Country', t: 'U.S. DJ Promotion for Filipino Artists' },
       ]),
     ],
-    artistCta: { kicker: 'Artis dengan satu lagu?', h2: 'Kampanye standar mulai dari $99.', sub: 'Formulir di atas untuk label dan tim. Satu lagu mencapai jaringan 30.000+ DJ yang sama lewat jalur standar.', btn: 'Promote My Record' },
+    artistCta: { kicker: 'Artis dengan satu lagu?', h2: 'Kampanye standar mulai dari $175.', sub: 'Formulir di atas untuk label dan tim. Satu lagu mencapai jaringan 30.000+ DJ yang sama lewat jalur standar.', btn: 'Promote My Record' },
   },
 
   /* ---- /ph : the Philippines. OPM, and the most storied DJ diaspora in America. */
@@ -1437,7 +1437,7 @@ const PAGES = [
         { href: '/labels', cat: 'International', t: 'U.S. DJ Promotion for International Labels' },
       ]),
     ],
-    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $99.', sub: 'The form above is for labels and teams. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
+    artistCta: { kicker: 'One artist, one record?', h2: 'The standard campaign starts at $175.', sub: 'The form above is for labels and teams. A single record reaches the same 30,000+ DJs through the standard funnel.', btn: 'Promote My Record' },
   },
 ];
 
@@ -1785,7 +1785,7 @@ ${p.relatedBlocks(p).join('\n\n')}
   <h2>${esc(p.artistCta.h2)}</h2>
   <p class="cta-sub">${esc(p.artistCta.sub)}</p>
   <a class="cta-btn" href="/#pricing">${esc(p.artistCta.btn)} &rarr;</a>
-  <p class="cta-tiers">Starter $99 &middot; Pro $149 &middot; Elite $199, one-time payment, no contracts.</p>
+  <p class="cta-tiers">Starter $175 &middot; Elite $199, one-time payment, no contracts.</p>
 </section>
   </article>
 </main>
@@ -1988,7 +1988,7 @@ ${NAV}
 </section>
 
 ${related('Start Something', [
-    { href: '/#pricing', cat: 'Artists', t: 'Submit Your Record, from $99' },
+    { href: '/#pricing', cat: 'Artists', t: 'Submit Your Record, from $175' },
     { href: '/labels', cat: 'Labels', t: 'Request a Label Campaign' },
     { href: '/africa', cat: 'Africa', t: 'African Music Promotion Hub' },
     { href: '/university', cat: 'Free', t: 'Digiwaxx University' },

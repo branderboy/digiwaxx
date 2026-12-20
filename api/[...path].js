@@ -69,7 +69,7 @@ async function initDB() {
       tier TEXT PRIMARY KEY,
       price REAL NOT NULL
     );
-    INSERT INTO tier_prices (tier, price) VALUES ('starter', 99), ('pro', 149), ('elite', 199) ON CONFLICT (tier) DO NOTHING;
+    INSERT INTO tier_prices (tier, price) VALUES ('starter', 175), ('elite', 199) ON CONFLICT (tier) DO NOTHING;
     CREATE TABLE IF NOT EXISTS settings (
       key TEXT PRIMARY KEY,
       value TEXT NOT NULL
@@ -81,12 +81,9 @@ async function initDB() {
       ('starter_name', 'STARTER'),
       ('starter_tagline', 'Get In The System'),
       ('starter_description', 'Perfect for artists who need their first real DJ push.'),
-      ('pro_name', 'PRO'),
-      ('pro_tagline', 'Turn The Lights On'),
-      ('pro_description', 'Everything in Starter, plus stronger visibility.'),
       ('elite_name', 'ELITE'),
       ('elite_tagline', 'Heavy Rotation Energy'),
-      ('elite_description', 'Everything in Pro, plus deeper industry exposure.'),
+      ('elite_description', 'Everything in Starter, plus stronger visibility and deeper industry exposure.'),
       ('resend_api_key', ''),
       ('email_from', 'Digiwaxx <noreply@digiwaxx.com>'),
       ('email1_subject', 'Welcome to Digiwaxx!'),
@@ -157,8 +154,7 @@ async function initDB() {
       ('fb_pixel_id', ''),
       ('ga_measurement_id', ''),
       ('starter_features', 'Record pool placement\nDigiwaxx Radio \u201cMake It or Break It\u201d feature'),
-      ('pro_features', 'Everything in Starter\nIG story post on Digiwaxx\nSong featured as a Make It or Break It on NEW MUSIC WEDNESDAYS DJ Call'),
-      ('elite_features', 'Everything in Pro\nPerformance Snapshot Report\nOfficial Digiwaxx.com artist coverage & write-up (SEO indexed)'),
+      ('elite_features', 'Everything in Starter\nIG story post on Digiwaxx\nSong featured as a Make It or Break It on NEW MUSIC WEDNESDAYS DJ Call\nPerformance Snapshot Report\nOfficial Digiwaxx.com artist coverage & write-up (SEO indexed)'),
       ('pay_button_text', 'PROMOTE MY RECORD →'),
       ('price_label', 'One-time payment'),
       ('boost_cta_heading', 'Go to Instagram<br>and visit <span class="boost-word">@digiwaxx</span>'),
@@ -191,19 +187,15 @@ async function initDB() {
     UPDATE settings SET value = 'Digiwaxx is still servicing new records to DJs in 2026. Send your song to 30,000+ club, mixshow and radio DJs, plus Digiwaxx Radio. Running since 1998.' WHERE key = 'meta_description' AND value = 'Digiwaxx connects your music to 30,000+ DJs worldwide. Record pool placement, Digiwaxx Radio features, and official artist coverage.';
     UPDATE settings SET value = 'Limited slots available. Serious artists only' WHERE key = 'hero_cta_subtext' AND value = 'Limited slots available — serious artists only';
     UPDATE settings SET value = 'Go to Instagram<br>and visit <span class="boost-word">@digiwaxx</span>' WHERE key = 'boost_cta_heading' AND value = 'If on IG<br>DM @Digiwaxx "BOOST"';
-    -- Sept 2026 repackaging: Starter/Pro/Elite are the only products sold, with
-    -- these exact inclusions. Existing installs keep whatever the admin typed by
+    -- Sept 2026 repackaging. Pro was folded into Elite in Dec 2026 (see below).
+    -- Existing installs keep whatever the admin typed by
     -- hand; only the previously shipped defaults are migrated forward.
     UPDATE settings SET value = 'Record pool placement\nDigiwaxx Radio \u201cMake It or Break It\u201d feature'
       WHERE key = 'starter_features' AND value IN (
         'Record pool placement\nSpotify playlist placement\nDigiwaxx radio rotation\nDJ blast email feature\nOfficial Digiwaxx.com artist coverage\nArtist spotlight write-up (SEO indexed)',
         'Record pool placement\nSpotify playlist placement\nDigiwaxx radio rotation\nDJ blast email feature\nOfficial Digiwaxx.com artist coverage'
       );
-    UPDATE settings SET value = 'Everything in Starter\nIG story post on Digiwaxx\nSong featured as a Make It or Break It on NEW MUSIC WEDNESDAYS DJ Call'
-      WHERE key = 'pro_features' AND value IN (
-        'Everything in Starter\nIG feed post on Digiwaxx\n2 Instagram story placements\nFeatured spin on DJ Call\nLive DJ mention'
-      );
-    UPDATE settings SET value = 'Everything in Pro\nPerformance Snapshot Report\nOfficial Digiwaxx.com artist coverage & write-up (SEO indexed)'
+    UPDATE settings SET value = 'Everything in Starter\nIG story post on Digiwaxx\nSong featured as a Make It or Break It on NEW MUSIC WEDNESDAYS DJ Call\nPerformance Snapshot Report\nOfficial Digiwaxx.com artist coverage & write-up (SEO indexed)'
       WHERE key = 'elite_features' AND value IN (
         'Everything in Pro\nOne-on-one Zoom interview\nTikTok post on Digiwaxx\nPerformance snapshot report\nPriority DJ call placement'
       );
@@ -255,6 +247,24 @@ async function initDB() {
       created_at TIMESTAMPTZ DEFAULT NOW()
     );
   `);
+
+  // Dec 2026: Starter $99 -> $175, and Pro folded into Elite at $199. The old
+  // 'pro' price row marks a database that has not moved yet, so this runs once
+  // and never overrides prices set later in the admin. Skipped on previews,
+  // which may share the production database.
+  if (process.env.VERCEL_ENV !== 'preview') {
+    await pool.query(`
+      BEGIN;
+      UPDATE tier_prices SET price = 175
+        WHERE tier = 'starter' AND price = 99 AND EXISTS (SELECT 1 FROM tier_prices WHERE tier = 'pro');
+      UPDATE settings SET value = 'Everything in Starter, plus stronger visibility and deeper industry exposure.'
+        WHERE key = 'elite_description' AND value = 'Everything in Pro, plus deeper industry exposure.';
+      UPDATE settings SET value = 'Everything in Starter\nIG story post on Digiwaxx\nSong featured as a Make It or Break It on NEW MUSIC WEDNESDAYS DJ Call\nPerformance Snapshot Report\nOfficial Digiwaxx.com artist coverage & write-up (SEO indexed)'
+        WHERE key = 'elite_features' AND value = 'Everything in Pro\nPerformance Snapshot Report\nOfficial Digiwaxx.com artist coverage & write-up (SEO indexed)';
+      DELETE FROM tier_prices WHERE tier = 'pro';
+      COMMIT;
+    `);
+  }
   dbInitialized = true;
 }
 
